@@ -295,6 +295,35 @@ exceed 3 rows. Not worth the extra complexity of real rank-with-ties
 logic for a casual daily board — if it ever actually happens enough to
 notice, revisit then.
 
+**Follow-up bug, found 2026-10-30:** the 2026-10-29 fix above only
+covered the write path (`submit_score`'s own `grant execute`). The
+read path never got the same treatment — `leaderboard_games` and
+`leaderboard_scores` are each still `grant select ... to anon` only
+(see their table definitions above), never extended to
+`authenticated`. `submit_score` itself is `security definer`, so the
+save still succeeds for a signed-in Mirror/Tandem device — but
+`fetchTodayBoard`'s own two direct `.select()` calls (not through the
+function) hit a flat permission-denied for that same device, so
+`fetchTodayBoard` returns `{ rows: [], config: null }` regardless of
+what's actually in the table. Net effect: the score IS saved, but the
+panel reloads to an empty board and looks like the save silently
+failed — same user-visible shape as the original bug, different gap.
+Fix is the same pattern, just on the two tables instead of the
+function:
+
+```sql
+grant select on leaderboard_games to authenticated;
+grant select on leaderboard_scores to authenticated;
+```
+
+**General lesson:** when a signed-in-elsewhere device needs an
+`authenticated`-role grant added for one Supabase call on Mirror or
+Tandem, check every OTHER direct table/function access the same
+screen makes, not just the one that threw first — RLS-enabled tables
+need the grant _and_ a matching policy, and it's easy to fix the call
+that errored loudly while missing a sibling call that just degrades
+to empty/silent.
+
 **Why this table stays capped at 3 rows without a cleanup job:** a
 new entrant is only ever inserted when fewer than 3 OTHER rows beat
 it, and if the board is already full (3 others), the single worst of
