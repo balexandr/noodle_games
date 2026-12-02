@@ -66,6 +66,16 @@ export const supabase = url && anonKey
   ? createClient(url, anonKey, { auth: { storage: cookieAuthStorage } })
   : null
 
+// Logged-out client for public data (rating averages). Signed-in visitors
+// run as Postgres role `authenticated`, and a view granted only to `anon`
+// came back as permission denied, leaving the ratings blank. Public reads
+// never need the session, so they never carry it.
+export const publicSupabase = url && anonKey
+  ? createClient(url, anonKey, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'noodle-public' },
+    })
+  : null
+
 export function getDeviceId() {
   const key = 'noodle-device-id'
   let id = localStorage.getItem(key)

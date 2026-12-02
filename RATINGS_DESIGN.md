@@ -63,7 +63,7 @@ select
 from game_ratings
 group by game_id;
 
-grant select on game_rating_stats to anon;
+grant select on game_rating_stats to anon, authenticated;
 ```
 
 **Accepted limitation, same trust model as the rest of the suite:** there's
@@ -145,3 +145,16 @@ creates the account and hands back two values:
   simple "0 ratings sort last" rule above.
 - Abuse prevention beyond RLS (rate limiting, CAPTCHA) — not worth it at
   this traffic/stakes level, revisit if it's ever actually abused.
+
+## 2026-12-02: Ratings blank for signed-in visitors
+
+**Report:** ratings blank on the user's computer, though 52 votes exist.
+
+**Cause:** `game_rating_stats` was granted to `anon` only. The hub added
+sign-in on 2026-10-19, and a signed-in browser runs as `authenticated`,
+so the read got permission denied. The hook dropped the error silently
+and showed nothing. Same bug class as the 2026-10-29 `submit_score` fix.
+
+**Fix:** stats reads now use `publicSupabase`, a client that never
+carries the session, so public data loads for everyone. Errors now log
+to the console. The grant above now includes `authenticated` too.
