@@ -77,7 +77,12 @@ function Home() {
   const [sortBy, setSortBy] = useState('newest')
 
   const sortedGames = useMemo(() => {
-    if (sortBy !== 'rated') return games
+    if (sortBy !== 'rated') {
+      return games
+        .map((g, i) => [g, i])
+        .sort(([a, ai], [b, bi]) => b.launched.localeCompare(a.launched) || bi - ai)
+        .map(([g]) => g)
+    }
     return [...games].sort((a, b) => {
       const ra = stats[a.id]
       const rb = stats[b.id]

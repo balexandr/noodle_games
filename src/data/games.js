@@ -1,6 +1,9 @@
+// `launched` = the game's puzzle #1 date (its EPOCH); drives the hub's
+// "Newest" sort. Same-day ties go to whichever is later in this list.
 export const games = [
   {
     id: 'sequence',
+    launched: '2026-05-12',
     title: 'Sequence',
     description: 'Arrange six items in the correct order based on a daily prompt. Three attempts to get it right.',
     status: 'active',
@@ -9,6 +12,7 @@ export const games = [
   },
   {
     id: 'chain-link',
+    launched: '2026-06-09',
     title: 'Chain Link',
     description: 'Draw a path through a 4×4 word grid where every step forms a compound word. One chain per day.',
     status: 'active',
@@ -17,6 +21,7 @@ export const games = [
   },
   {
     id: 'zero-in',
+    launched: '2026-06-22',
     title: 'Zero In',
     description: 'Five classified clues, one hidden target. The earlier you guess right, the higher your score.',
     status: 'active',
@@ -25,6 +30,7 @@ export const games = [
   },
   {
     id: 'knot',
+    launched: '2026-07-14',
     title: 'Knot',
     description: 'Find the word that follows three clues to form a compound word. New puzzle daily.',
     status: 'active',
@@ -33,6 +39,7 @@ export const games = [
   },
   {
     id: 'pathways',
+    launched: '2026-07-27',
     title: 'Pathways',
     description: 'Connect matching colored pairs with a single line and fill every cell. New grid daily.',
     status: 'active',
@@ -41,6 +48,7 @@ export const games = [
   },
   {
     id: 'quill',
+    launched: '2026-12-03',
     title: 'Quill',
     description: "A daily mini crossword with a twist: a few starred answers share the day's theme. 5x5 weekdays, 6x6 Saturdays.",
     status: 'active',
@@ -49,6 +57,7 @@ export const games = [
   },
   {
     id: 'realm',
+    launched: '2026-08-21',
     title: 'Realm',
     description: 'Place one crown in every row, column, and colored region. No two may touch. New puzzle daily.',
     status: 'active',
@@ -57,6 +66,7 @@ export const games = [
   },
   {
     id: 'tandem',
+    launched: '2026-09-15',
     title: 'Tandem',
     description: 'Click two words that pair up, in order, before the clock runs out. Every match buys more time. One attempt daily.',
     status: 'active',
@@ -65,6 +75,7 @@ export const games = [
   },
   {
     id: 'dial',
+    launched: '2026-09-26',
     title: 'Dial',
     description: 'Spin each wheel\'s small set of candidate letters until they spell the one real word hidden in the cryptex. New puzzle daily.',
     status: 'active',
@@ -73,6 +84,7 @@ export const games = [
   },
   {
     id: 'tumble',
+    launched: '2026-12-03',
     title: 'Tumble',
     description: 'Drag letters around blocks and each other to line up the daily word in a single row, in as few moves as you can.',
     status: 'active',
