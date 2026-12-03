@@ -48,12 +48,13 @@ export const games = [
     url: 'https://pathways.noodlegames.co',
   },
   {
+    // id stays 'sprout' so ratings and leaderboard history carry over from the Sprout days
     id: 'sprout',
-    title: 'Sprout',
-    description: 'A crossword that grows as you solve it. Seed word first, rest sprouts in. New puzzle daily.',
+    title: 'Quill',
+    description: "A daily mini crossword with a twist: a few starred answers share the day's theme. 5x5 weekdays, 6x6 Saturdays.",
     status: 'active',
     tags: ['Words', 'Daily'],
-    url: 'https://sprout.noodlegames.co',
+    url: 'https://quill.noodlegames.co',
   },
   {
     id: 'realm',

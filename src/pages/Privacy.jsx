@@ -9,7 +9,7 @@ const GAME_DOMAINS = [
   'zeroin.noodlegames.co',
   'knot.noodlegames.co',
   'pathways.noodlegames.co',
-  'sprout.noodlegames.co',
+  'quill.noodlegames.co',
   'realm.noodlegames.co',
 ];
 

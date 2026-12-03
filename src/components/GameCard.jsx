@@ -1,5 +1,5 @@
 import './GameCard.css'
-import { OddOneOutIcon, SequenceIcon, ChainLinkIcon, ZeroInIcon, KnotIcon, PathwaysIcon, SproutIcon, RealmIcon, TandemIcon, DialIcon, WeaveIcon } from './GameIcons'
+import { OddOneOutIcon, SequenceIcon, ChainLinkIcon, ZeroInIcon, KnotIcon, PathwaysIcon, QuillIcon, RealmIcon, TandemIcon, DialIcon, WeaveIcon } from './GameIcons'
 import RatingStars from './RatingStars'
 
 const iconComponents = {
@@ -9,7 +9,7 @@ const iconComponents = {
   'zero-in':     ZeroInIcon,
   'knot':        KnotIcon,
   'pathways':    PathwaysIcon,
-  'sprout':      SproutIcon,
+  'sprout':      QuillIcon,
   'realm':       RealmIcon,
   'tandem':      TandemIcon,
   'dial':        DialIcon,

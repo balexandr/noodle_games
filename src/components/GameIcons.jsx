@@ -121,25 +121,16 @@ export function ZeroInIcon({ size = 40 }) {
   );
 }
 
-// Sprout — stem with two unfurling leaves, growing from a seed
-export function SproutIcon({ size = 40 }) {
-  const green = '#22c55e';
-  const light = '#4ade80';
+// Quill — feather pen with its nib on an ink line
+export function QuillIcon({ size = 40 }) {
+  const ink = '#ffcf33';
+  const light = '#f4f2ec';
   return (
     <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
-      <path
-        d="M 24 42 C 24 32 22 26 24 18"
-        fill="none" stroke={green} strokeWidth="3.4" strokeLinecap="round"
-      />
-      <path
-        d="M 24 26 C 16 26 11 21 12 13 C 20 13 25 18 24 26 Z"
-        fill={green}
-      />
-      <path
-        d="M 24 19 C 31 19 36 15 36 8 C 29 8 24 12 24 19 Z"
-        fill={light}
-      />
-      <ellipse cx="24" cy="43.5" rx="4.5" ry="3" fill={light} />
+      <path d="M 42 5 C 28 7 17 17 13 31 C 22 30 33 24 38 15 C 34 16 31 16 29 15 C 34 13 39 10 42 5 Z" fill={light} />
+      <path d="M 42 5 C 30 14 20 25 12 37" fill="none" stroke={ink} strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M 12 37 L 8 43 L 14.5 39.5 Z" fill={ink} />
+      <path d="M 6 45 H 30" stroke={ink} strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   );
 }
