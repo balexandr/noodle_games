@@ -17,7 +17,7 @@ A collection of quick, fun mini games you can play in your browser. No accounts,
 | 👑 Realm | Place one crown in every row, column, and colored region. No two may touch, not even diagonally. | Live |
 | 🤝 Tandem | Click two words that pair up, in order, before the clock runs out. Every match buys more time. One attempt daily. | Live |
 | 🔐 Dial | Spin each wheel's small set of candidate letters until they spell the one real word hidden in the cryptex. New puzzle daily. | Live |
-| 🟥 Tumble | Swipe letters that slide until they hit something, and line up the daily word in a single row in as few moves as you can. | Live |
+| 🟥 Tumble | Drag letters around blocks and each other to line up the daily word in a single row, in as few moves as you can. | Live |
 
 Each game lives in its own repo (`sequence`, `chain_link`, `zero_in`, `knot`, `pathways`, `quill`, `realm`, `tandem`, `dial`, `tumble`), listed here via `src/data/games.js`.
 
