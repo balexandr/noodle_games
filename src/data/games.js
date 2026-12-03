@@ -71,4 +71,12 @@ export const games = [
     tags: ['Words', 'Daily'],
     url: 'https://dial.noodlegames.co',
   },
+  {
+    id: 'tumble',
+    title: 'Tumble',
+    description: 'Swipe a letter and it slides until it hits something. Line up the daily word in a single row in as few moves as you can.',
+    status: 'active',
+    tags: ['Words', 'Logic', 'Daily'],
+    url: 'https://tumble.noodlegames.co',
+  },
 ]

@@ -1,12 +1,5 @@
 import { supabase } from '../lib/supabase'
 
-// Odd One Out has three separate leaderboard tracks (one per difficulty,
-// see noodle_games/LEADERBOARD_DESIGN.md) but only one card on the hub.
-// Show the hardest difficulty with a score today, falling back to an
-// easier one if hard hasn't been played yet — a single honest "today's
-// best" rather than three numbers crammed onto one card.
-const ODD_ONE_OUT_TRACKS = ['odd-one-out-hard', 'odd-one-out-medium', 'odd-one-out-easy']
-
 function getTodayKey() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date())
 }
@@ -21,9 +14,7 @@ export async function fetchTodayLeaders(gameIds) {
   if (!supabase) return {}
 
   const dateKey = getTodayKey()
-  const leaderboardIds = Array.from(new Set(
-    gameIds.flatMap((id) => (id === 'odd-one-out' ? ODD_ONE_OUT_TRACKS : [id]))
-  ))
+  const leaderboardIds = Array.from(new Set(gameIds))
 
   const [{ data: configs }, { data: rows }] = await Promise.all([
     supabase.from('leaderboard_games').select('game_id, sort_direction').in('game_id', leaderboardIds),
@@ -45,11 +36,7 @@ export async function fetchTodayLeaders(gameIds) {
 
   const leaders = {}
   for (const id of gameIds) {
-    if (id === 'odd-one-out') {
-      leaders[id] = ODD_ONE_OUT_TRACKS.map((track) => bestByGame[track]).find(Boolean) || null
-    } else {
-      leaders[id] = bestByGame[id] || null
-    }
+    leaders[id] = bestByGame[id] || null
   }
   return leaders
 }

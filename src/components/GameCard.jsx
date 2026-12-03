@@ -1,5 +1,5 @@
 import './GameCard.css'
-import { SequenceIcon, ChainLinkIcon, ZeroInIcon, KnotIcon, PathwaysIcon, QuillIcon, RealmIcon, TandemIcon, DialIcon } from './GameIcons'
+import { SequenceIcon, ChainLinkIcon, ZeroInIcon, KnotIcon, PathwaysIcon, QuillIcon, RealmIcon, TandemIcon, DialIcon, TumbleIcon } from './GameIcons'
 import RatingStars from './RatingStars'
 
 const iconComponents = {
@@ -12,6 +12,7 @@ const iconComponents = {
   'realm':       RealmIcon,
   'tandem':      TandemIcon,
   'dial':        DialIcon,
+  'tumble':      TumbleIcon,
 }
 
 function GameCard({ game, rating, onRate, leader }) {

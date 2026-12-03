@@ -4,7 +4,7 @@ import './Privacy.css';
 const GAME_DOMAINS = [
   'mirror.noodlegames.co',
   'sequence.noodlegames.co',
-  'oddoneout.noodlegames.co',
+  'tumble.noodlegames.co',
   'chainlink.noodlegames.co',
   'zeroin.noodlegames.co',
   'knot.noodlegames.co',
