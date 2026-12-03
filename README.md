@@ -16,10 +16,10 @@ A collection of quick, fun mini games you can play in your browser. No accounts,
 | ✒️ Quill | A daily mini crossword where two or three starred answers share the day's theme. 5x5 weekdays, 6x6 Saturdays. | Live |
 | 👑 Realm | Place one crown in every row, column, and colored region. No two may touch, not even diagonally. | Live |
 | 🤝 Tandem | Click two words that pair up, in order, before the clock runs out. Every match buys more time. One attempt daily. | Live |
-| 🔐 Dial | Spin each wheel's small set of candidate letters until they spell the one real word hidden in the cryptex. New puzzle daily. | Live |
+| ⚖️ Sway | Hang letter weights on a mobile until every bar balances. Get it right and the hooks spell the hidden word. | Live |
 | 🟥 Tumble | Drag letters around blocks and each other to line up the daily word in a single row, in as few moves as you can. | Live |
 
-Each game lives in its own repo (`sequence`, `chain_link`, `zero_in`, `knot`, `pathways`, `quill`, `realm`, `tandem`, `dial`, `tumble`), listed here via `src/data/games.js`.
+Each game lives in its own repo (`sequence`, `chain_link`, `zero_in`, `knot`, `pathways`, `quill`, `realm`, `tandem`, `sway`, `tumble`), listed here via `src/data/games.js`.
 
 ## Ratings
 

@@ -74,15 +74,6 @@ export const games = [
     url: 'https://tandem.noodlegames.co',
   },
   {
-    id: 'dial',
-    launched: '2026-09-26',
-    title: 'Dial',
-    description: 'Spin each wheel\'s small set of candidate letters until they spell the one real word hidden in the cryptex. New puzzle daily.',
-    status: 'active',
-    tags: ['Words', 'Daily'],
-    url: 'https://dial.noodlegames.co',
-  },
-  {
     id: 'tumble',
     launched: '2026-12-03',
     title: 'Tumble',
@@ -90,5 +81,14 @@ export const games = [
     status: 'active',
     tags: ['Words', 'Logic', 'Daily'],
     url: 'https://tumble.noodlegames.co',
+  },
+  {
+    id: 'sway',
+    launched: '2026-12-03',
+    title: 'Sway',
+    description: 'Hang letter weights on a mobile until every bar balances. Get it right and the hooks spell the hidden word.',
+    status: 'active',
+    tags: ['Words', 'Logic', 'Daily'],
+    url: 'https://sway.noodlegames.co',
   },
 ]
