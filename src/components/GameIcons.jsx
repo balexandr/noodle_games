@@ -144,24 +144,6 @@ export function SproutIcon({ size = 40 }) {
   );
 }
 
-// Mirror — faceted diamond shard with a bouncing light beam
-export function MirrorIcon({ size = 40 }) {
-  const C = '#6366f1';
-  const BEAM = '#a5b4fc';
-  return (
-    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
-      <path
-        d="M 24 4 L 44 24 L 24 44 L 4 24 Z"
-        fill="none" stroke={C} strokeWidth="4" strokeLinejoin="round"
-      />
-      <path
-        d="M 12 27 L 20 17 L 26 32 L 36 15"
-        fill="none" stroke={BEAM} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 // Realm — jeweled crown
 export function RealmIcon({ size = 40 }) {
   const teal = '#14b8a6';

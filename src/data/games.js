@@ -56,14 +56,6 @@ export const games = [
     url: 'https://sprout.noodlegames.co',
   },
   {
-    id: 'mirror',
-    title: 'Mirror',
-    description: 'Place mirrors, then fire the beam blind. Five fires to hit every target. New puzzle daily.',
-    status: 'active',
-    tags: ['Logic', 'Daily'],
-    url: 'https://mirror.noodlegames.co',
-  },
-  {
     id: 'realm',
     title: 'Realm',
     description: 'Place one crown in every row, column, and colored region. No two may touch. New puzzle daily.',
