@@ -40,8 +40,7 @@ export const games = [
     url: 'https://pathways.noodlegames.co',
   },
   {
-    // id stays 'sprout' so ratings and leaderboard history carry over from the Sprout days
-    id: 'sprout',
+    id: 'quill',
     title: 'Quill',
     description: "A daily mini crossword with a twist: a few starred answers share the day's theme. 5x5 weekdays, 6x6 Saturdays.",
     status: 'active',

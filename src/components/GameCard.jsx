@@ -8,7 +8,7 @@ const iconComponents = {
   'zero-in':     ZeroInIcon,
   'knot':        KnotIcon,
   'pathways':    PathwaysIcon,
-  'sprout':      QuillIcon,
+  'quill':       QuillIcon,
   'realm':       RealmIcon,
   'tandem':      TandemIcon,
   'dial':        DialIcon,
