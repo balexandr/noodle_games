@@ -776,3 +776,26 @@ dedicated decision, not a mechanical copy.
 - Linking a Google and a GitHub sign-in to the same person if they use
   both (Supabase treats them as separate users unless email-linking is
   explicitly configured — revisit if it comes up).
+
+## Auto-submit with saved initials (2026-12-03)
+
+Every game's leaderboard panel now skips the initials prompt when the
+shared `noodle_initials` cookie is set: a qualifying score posts right
+away as "Top 3! Posting as XX", with an "edit" link after. Initials are
+saved on any non-error submit, not only accepted ones.
+
+Editing initials after the auto-post re-submits today's same score so the
+row shows the new initials. `submit_score` currently rejects a score that
+is not strictly better than the device's existing row, so that re-post is
+a no-op until this one-line change is applied in Supabase's SQL editor:
+
+```sql
+-- inside submit_score: allow an equal score so a device can update its own initials
+-  case when v_game.sort_direction = 'asc' then p_score < v_existing_score
+-       else p_score > v_existing_score end
++  case when v_game.sort_direction = 'asc' then p_score <= v_existing_score
++       else p_score >= v_existing_score end
+```
+
+Safe: an equal score never changes rank, and `v_better_count` already
+excludes the device's own row.

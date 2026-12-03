@@ -1,15 +1,3 @@
-// Odd One Out — 3 matching circles + 1 odd triangle
-export function OddOneOutIcon({ size = 40 }) {
-  return (
-    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
-      <circle cx="13" cy="13" r="9" fill="#d1d5db" />
-      <circle cx="35" cy="13" r="9" fill="#d1d5db" />
-      <circle cx="13" cy="35" r="9" fill="#d1d5db" />
-      <polygon points="35,26 44,44 26,44" fill="#84cc16" />
-    </svg>
-  );
-}
-
 // Sequence — ascending bars showing ordered ranking
 export function SequenceIcon({ size = 40 }) {
   return (
@@ -200,24 +188,6 @@ export function DialIcon({ size = 40 }) {
       <circle cx="30" cy="24" r="10.5" fill="none" stroke={light} strokeWidth="3.4" />
       <line x1="16" y1="13.5" x2="16" y2="17" stroke={blue} strokeWidth="2.6" strokeLinecap="round" />
       <line x1="30" y1="13.5" x2="30" y2="17" stroke={light} strokeWidth="2.6" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-// Weave: interlocking threads crossing through a grid of cells
-export function WeaveIcon({ size = 40 }) {
-  const amber = '#f59e0b';
-  const light = '#fbbf24';
-  return (
-    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
-      <path
-        d="M 6 14 C 16 14 16 34 26 34 C 36 34 36 14 44 14"
-        fill="none" stroke={amber} strokeWidth="4" strokeLinecap="round"
-      />
-      <path
-        d="M 6 34 C 14 34 16 14 24 14 C 34 14 34 34 44 34"
-        fill="none" stroke={light} strokeWidth="4" strokeLinecap="round"
-      />
     </svg>
   );
 }

@@ -1,9 +1,8 @@
 import './GameCard.css'
-import { OddOneOutIcon, SequenceIcon, ChainLinkIcon, ZeroInIcon, KnotIcon, PathwaysIcon, QuillIcon, RealmIcon, TandemIcon, DialIcon, WeaveIcon } from './GameIcons'
+import { SequenceIcon, ChainLinkIcon, ZeroInIcon, KnotIcon, PathwaysIcon, QuillIcon, RealmIcon, TandemIcon, DialIcon } from './GameIcons'
 import RatingStars from './RatingStars'
 
 const iconComponents = {
-  'odd-one-out': OddOneOutIcon,
   'sequence':    SequenceIcon,
   'chain-link':  ChainLinkIcon,
   'zero-in':     ZeroInIcon,
@@ -13,7 +12,6 @@ const iconComponents = {
   'realm':       RealmIcon,
   'tandem':      TandemIcon,
   'dial':        DialIcon,
-  'weave':       WeaveIcon,
 }
 
 function GameCard({ game, rating, onRate, leader }) {

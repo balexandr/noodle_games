@@ -8,14 +8,6 @@ export const games = [
     url: 'https://sequence.noodlegames.co',
   },
   {
-    id: 'odd-one-out',
-    title: 'Odd One Out',
-    description: 'Pick the one word that does not belong. New daily puzzles across multiple difficulties.',
-    status: 'active',
-    tags: ['Words', 'Daily'],
-    url: 'https://oddoneout.noodlegames.co',
-  },
-  {
     id: 'chain-link',
     title: 'Chain Link',
     description: 'Draw a path through a 4×4 word grid where every step forms a compound word. One chain per day.',
@@ -79,13 +71,5 @@ export const games = [
     status: 'active',
     tags: ['Words', 'Daily'],
     url: 'https://dial.noodlegames.co',
-  },
-  {
-    id: 'weave',
-    title: 'Weave',
-    description: 'Trace every word hidden in the grid. Every letter belongs to exactly one word, no leftovers, and every word fits the day\'s theme. New puzzle daily.',
-    status: 'active',
-    tags: ['Words', 'Daily'],
-    url: 'https://weave.noodlegames.co',
   },
 ]
