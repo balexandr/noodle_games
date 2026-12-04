@@ -1,11 +1,11 @@
 import './GameCard.css'
-import { SequenceIcon, ChainLinkIcon, ZeroInIcon, KnotIcon, PathwaysIcon, QuillIcon, RealmIcon, TandemIcon, SwayIcon, TumbleIcon } from './GameIcons'
+import { SequenceIcon, ChainLinkIcon, HunchIcon, KnotIcon, PathwaysIcon, QuillIcon, RealmIcon, TandemIcon, SwayIcon, TumbleIcon } from './GameIcons'
 import RatingStars from './RatingStars'
 
 const iconComponents = {
   'sequence':    SequenceIcon,
   'chain-link':  ChainLinkIcon,
-  'zero-in':     ZeroInIcon,
+  'hunch':       HunchIcon,
   'knot':        KnotIcon,
   'pathways':    PathwaysIcon,
   'quill':       QuillIcon,

@@ -20,13 +20,13 @@ export const games = [
     url: 'https://chainlink.noodlegames.co',
   },
   {
-    id: 'zero-in',
+    id: 'hunch',
     launched: '2026-06-22',
-    title: 'Zero In',
-    description: 'Five classified clues, one hidden target. The earlier you guess right, the higher your score.',
+    title: 'Hunch',
+    description: 'Five clues, one hidden answer. Follow your hunch: the earlier you guess right, the higher your score.',
     status: 'active',
     tags: ['Trivia', 'Daily'],
-    url: 'https://zeroin.noodlegames.co',
+    url: 'https://hunch.noodlegames.co',
   },
   {
     id: 'knot',

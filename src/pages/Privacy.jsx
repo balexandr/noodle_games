@@ -6,7 +6,7 @@ const GAME_DOMAINS = [
   'sequence.noodlegames.co',
   'tumble.noodlegames.co',
   'chainlink.noodlegames.co',
-  'zeroin.noodlegames.co',
+  'hunch.noodlegames.co',
   'knot.noodlegames.co',
   'pathways.noodlegames.co',
   'quill.noodlegames.co',

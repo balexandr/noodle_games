@@ -10,7 +10,7 @@ A collection of quick, fun mini games you can play in your browser. No accounts,
 |------|-------------|--------|
 | 🔢 Sequence | Arrange six items in the correct order based on a daily prompt. Three attempts to get it right. | Live |
 | 🔗 Chain Link | Draw a path through a 4×4 word grid where every step forms a compound word. One chain per day. | Live |
-| 🎯 Zero In | Five classified clues, one hidden target. The earlier you guess right, the higher your score. | Live |
+| 🃏 Hunch | Five clues, one hidden answer. Follow your hunch: the earlier you guess right, the higher your score. | Live |
 | 🪢 Knot | Find the word that follows three clues to form a compound word. New puzzle daily. | Live |
 | ⚡ Pathways | Connect matching colored pairs with a single line and fill every cell. New grid daily. | Live |
 | ✒️ Quill | A daily mini crossword where two or three starred answers share the day's theme. 5x5 weekdays, 6x6 Saturdays. | Live |
@@ -19,7 +19,7 @@ A collection of quick, fun mini games you can play in your browser. No accounts,
 | ⚖️ Sway | Hang letter weights on a mobile until every bar balances. Get it right and the hooks spell the hidden word. | Live |
 | 🟥 Tumble | Drag letters around blocks and each other to line up the daily word in a single row, in as few moves as you can. | Live |
 
-Each game lives in its own repo (`sequence`, `chain_link`, `zero_in`, `knot`, `pathways`, `quill`, `realm`, `tandem`, `sway`, `tumble`), listed here via `src/data/games.js`.
+Each game lives in its own repo (`sequence`, `chain_link`, `hunch`, `knot`, `pathways`, `quill`, `realm`, `tandem`, `sway`, `tumble`), listed here via `src/data/games.js`.
 
 ## Ratings
 
