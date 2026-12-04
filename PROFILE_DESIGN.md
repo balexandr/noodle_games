@@ -260,3 +260,24 @@ grant execute on function record_game_history(text, text, text) to authenticated
 - Uploading a custom avatar image.
 - Backfilling history for games played before this feature existed
   (no data to backfill from — today's stats were always local-only).
+
+## Rollout fix (2026-12-03)
+
+Found: profile history was empty for every live game. The Mirror pilot
+was never rolled out, and Mirror itself is retired, so no live game
+called `record_game_history`. Separately, only Tandem's
+`src/lib/supabase.js` (plus Quill's) used the shared `noodle_session` cookie storage;
+every other game used the default per-origin localStorage, so those
+games never saw a hub sign-in.
+
+Fix, in all 10 live games:
+1. `src/lib/supabase.js` uses the same cookie auth storage as Tandem
+   (each game keeps its own `getDeviceId` variant).
+2. `src/lib/auth.js` copied from Tandem where missing.
+3. The game-end effect calls `record_game_history(game_id, outcome,
+   score_display)` fire-and-forget, after `getCurrentUser()`. game_id
+   is the leaderboard id (FK to leaderboard_games), e.g. 'chain-link'.
+   Games with no loss state only ever send 'won'.
+
+Not backfilled: plays from before sign-in, or before this fix, only
+live in each game's localStorage and the RPC only records today.
