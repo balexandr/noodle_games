@@ -4,22 +4,12 @@ import './Header.css'
 import { NoodleLogoIcon } from './NoodleLogo'
 import { Avatar } from './Avatar'
 import { supabase } from '../lib/supabase'
+import { DEFAULT_RETURN } from '../lib/auth'
+import { useAuthUser } from '../hooks/useAuthUser'
 
 function Header() {
-  const [user, setUser] = useState(undefined) // undefined = checking, null = signed out
+  const user = useAuthUser()
   const [profile, setProfile] = useState(null)
-
-  useEffect(() => {
-    if (!supabase) {
-      setUser(null)
-      return
-    }
-    supabase.auth.getUser().then(({ data }) => setUser(data?.user ?? null))
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
-    })
-    return () => sub.subscription.unsubscribe()
-  }, [])
 
   useEffect(() => {
     if (!user || !supabase) {
@@ -50,7 +40,7 @@ function Header() {
               <span className="account-name">{profile?.display_name || 'Profile'}</span>
             </Link>
           ) : (
-            <Link to={`/login?return=${encodeURIComponent('https://noodlegames.co/')}`} className="signin-link">
+            <Link to={`/login?return=${encodeURIComponent(DEFAULT_RETURN)}`} className="signin-link">
               Sign in
             </Link>
           )}

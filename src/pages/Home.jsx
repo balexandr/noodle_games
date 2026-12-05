@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import GameCard from '../components/GameCard'
 import { ToiletIcon, JoystickIcon, RocketIcon } from '../components/FeatureIcons'
 import { games } from '../data/games'
+import { sortByNewest, sortByRating } from '../utils/sortGames'
 import { useGameRatings } from '../hooks/useGameRatings'
 import { useLeaderboardLeaders } from '../hooks/useLeaderboardLeaders'
 import './Home.css'
@@ -10,10 +11,9 @@ import './Home.css'
 // of sync with `games` the way a hand-written JSON-LD blob in the HTML
 // would the next time a game gets added or retired. Google's crawler runs
 // JS and picks up script tags added this way, same as it does for the
-// visible content on this SPA — this isn't a new assumption for this site.
-function useStructuredData(gameList) {
+// visible content on this SPA.
+function useStructuredData(active) {
   useEffect(() => {
-    const active = gameList.filter((g) => g.status === 'active')
     const scripts = [
       {
         id: 'ld-website',
@@ -22,7 +22,7 @@ function useStructuredData(gameList) {
           '@type': 'WebSite',
           name: 'NoodleGames',
           url: 'https://noodlegames.co/',
-          description: 'A new puzzle every day, free in your browser — word games, logic puzzles, and brain teasers.',
+          description: 'A new puzzle every day, free in your browser: word games, logic puzzles, and brain teasers.',
         },
       },
       {
@@ -64,35 +64,25 @@ function useStructuredData(gameList) {
     return () => {
       created.forEach(({ el, isNew }) => { if (isNew) el.remove() })
     }
-  }, [gameList])
+  }, [active])
 }
 
+const activeGames = games.filter((g) => g.status === 'active')
+const activeGameIds = activeGames.map((g) => g.id)
+const newestGames = sortByNewest(games)
+const todaysGame = activeGames.at(-1)
+
 function Home() {
-  const todaysGame = games.findLast(g => g.status === 'active') || games.find(g => g.status === 'active')
-  useStructuredData(games)
+  useStructuredData(activeGames)
 
   const { stats, submitRating } = useGameRatings()
-  const activeGameIds = useMemo(() => games.filter(g => g.status === 'active').map(g => g.id), [])
   const { leaders } = useLeaderboardLeaders(activeGameIds)
   const [sortBy, setSortBy] = useState('newest')
 
-  const sortedGames = useMemo(() => {
-    if (sortBy !== 'rated') {
-      return games
-        .map((g, i) => [g, i])
-        .sort(([a, ai], [b, bi]) => b.launched.localeCompare(a.launched) || bi - ai)
-        .map(([g]) => g)
-    }
-    return [...games].sort((a, b) => {
-      const ra = stats[a.id]
-      const rb = stats[b.id]
-      if (!ra && !rb) return 0
-      if (!ra) return 1
-      if (!rb) return -1
-      if (rb.avg !== ra.avg) return rb.avg - ra.avg
-      return rb.count - ra.count
-    })
-  }, [sortBy, stats])
+  const sortedGames = useMemo(
+    () => (sortBy === 'rated' ? sortByRating(games, stats) : newestGames),
+    [sortBy, stats],
+  )
 
   return (
     <>
@@ -165,7 +155,7 @@ function Home() {
               <GameCard
                 key={game.id}
                 game={game}
-                rating={{ avg: stats[game.id]?.avg ?? 0, count: stats[game.id]?.count ?? 0 }}
+                rating={stats[game.id]}
                 onRate={submitRating}
                 leader={leaders[game.id]}
               />

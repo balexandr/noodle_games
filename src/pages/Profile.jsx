@@ -1,16 +1,16 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { NAME_MAX, isValidDisplayName } from '../lib/auth';
+import { useAuthUser } from '../hooks/useAuthUser';
 import { Avatar, AVATAR_IDS } from '../components/Avatar';
 import { games } from '../data/games';
 import './Profile.css';
 
-const NAME_MIN = 3;
-const NAME_MAX = 20;
 const gamesById = Object.fromEntries(games.map((g) => [g.id, g]));
 
 export default function Profile() {
-  const [user, setUser] = useState(undefined); // undefined = checking, null = signed out
+  const user = useAuthUser();
   const [profile, setProfile] = useState(null); // { display_name, avatar_id }
   const [history, setHistory] = useState(null);
 
@@ -43,18 +43,6 @@ export default function Profile() {
   }, []);
 
   useEffect(() => {
-    if (!supabase) {
-      setUser(null);
-      return;
-    }
-    supabase.auth.getUser().then(({ data }) => setUser(data?.user ?? null));
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-    return () => sub.subscription.unsubscribe();
-  }, []);
-
-  useEffect(() => {
     if (user) {
       loadProfile(user.id);
       loadHistory(user.id);
@@ -64,7 +52,7 @@ export default function Profile() {
   const handleSaveName = async (e) => {
     e.preventDefault();
     const trimmed = name.trim();
-    if (trimmed.length < NAME_MIN || trimmed.length > NAME_MAX) return;
+    if (!isValidDisplayName(trimmed)) return;
     setNameSaving(true);
     setNameError(null);
     const { error } = await supabase.rpc('set_display_name', { p_display_name: trimmed });
@@ -113,7 +101,7 @@ export default function Profile() {
           <div className="profile-name-block">
             {!nameEditing && (
               <>
-                <span className="profile-name">{profile?.display_name || '—'}</span>
+                <span className="profile-name">{profile?.display_name || '-'}</span>
                 <button type="button" className="profile-link-btn" onClick={() => setNameEditing(true)}>edit name</button>
               </>
             )}
@@ -127,7 +115,7 @@ export default function Profile() {
                   autoFocus
                   aria-label="Display name"
                 />
-                <button type="submit" className="profile-save-btn" disabled={name.trim().length < NAME_MIN || nameSaving}>
+                <button type="submit" className="profile-save-btn" disabled={!isValidDisplayName(name) || nameSaving}>
                   {nameSaving ? 'Saving…' : 'Save'}
                 </button>
                 <button type="button" className="profile-link-btn" onClick={() => { setName(profile?.display_name || ''); setNameEditing(false); setNameError(null); }}>
@@ -158,7 +146,7 @@ export default function Profile() {
         <p className="profile-section-label">Game history</p>
         {history === null && <p className="profile-loading">Loading…</p>}
         {history && history.length === 0 && (
-          <p className="profile-empty">Nothing yet — play a game signed in and it'll show up here.</p>
+          <p className="profile-empty">Nothing yet. Play a game signed in and it'll show up here.</p>
         )}
         {history && history.length > 0 && (
           <ul className="profile-history">

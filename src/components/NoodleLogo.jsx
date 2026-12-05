@@ -1,9 +1,9 @@
 export function NoodleLogoIcon({ size = 28 }) {
   return (
     <svg viewBox="0 0 36 36" width={size} height={size} aria-hidden="true" style={{ flexShrink: 0 }}>
-      {/* Chopstick left — angled top-left to bottom-center */}
+      {/* Chopstick left: angled top-left to bottom-center */}
       <line x1="10" y1="2" x2="19" y2="22" stroke="#ff6b35" strokeWidth="2.8" strokeLinecap="round" />
-      {/* Chopstick right — angled top-right to bottom-center */}
+      {/* Chopstick right: angled top-right to bottom-center */}
       <line x1="26" y1="2" x2="17" y2="22" stroke="#ff6b35" strokeWidth="2.8" strokeLinecap="round" />
       {/* Crossing accent dot */}
       <circle cx="18" cy="11" r="2.2" fill="#ffc947" />

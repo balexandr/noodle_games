@@ -1,20 +1,14 @@
 import { Link } from 'react-router-dom';
+import { games } from '../data/games';
 import './Privacy.css';
 
-const GAME_DOMAINS = [
-  'mirror.noodlegames.co',
-  'sequence.noodlegames.co',
-  'tumble.noodlegames.co',
-  'chainlink.noodlegames.co',
-  'hunch.noodlegames.co',
-  'knot.noodlegames.co',
-  'pathways.noodlegames.co',
-  'quill.noodlegames.co',
-  'realm.noodlegames.co',
-];
+// Every active game's subdomain, straight from the hub's game list.
+const GAME_DOMAINS = games
+  .filter((g) => g.status === 'active')
+  .map((g) => new URL(g.url).hostname);
 
 export default function Privacy() {
-  const updated = 'August 24, 2026';
+  const updated = 'December 4, 2026';
 
   return (
     <div className="privacy">
@@ -25,7 +19,7 @@ export default function Privacy() {
 
         <p>
           This policy covers NoodleGames.co and every game subdomain listed
-          below — they're one project, run by one person, and this is the
+          below. They're one project, run by one person, and this is the
           only privacy policy across all of them.
         </p>
         <ul className="privacy-domain-list">
@@ -41,14 +35,14 @@ export default function Privacy() {
           your streak) plus one small cookie that lets the "share all"
           button on each game know which other games you've already
           finished today. If ads or analytics get added later, this page
-          will say so — nothing runs today beyond what's described below.
+          will say so. Nothing runs today beyond what's described below.
         </p>
 
         <h2>What's stored, and where</h2>
         <p>
           <strong>localStorage (per game, stays on your device):</strong>{' '}
-          each game saves its own puzzle progress and stats — streak,
-          best time, win rate, etc. — in your browser's localStorage.
+          each game saves its own puzzle progress and stats (streak,
+          best time, win rate, etc.) in your browser's localStorage.
           This never leaves your device and is never sent to us or
           anyone else; it's just how the game remembers you between
           visits, the same way it would on any device that supported no
@@ -61,7 +55,7 @@ export default function Privacy() {
           on any game can tell how many of today's puzzles you've
           finished across the others. It stores only a game id, a date,
           and the plain-text result you'd already be sharing yourself
-          (e.g. "Mirror #5 🔦 1/5") — no identity, no cross-site tracking
+          (e.g. "Sequence #5 2/3"). No identity, no cross-site tracking
           beyond this one family of games, and it expires automatically
           after 2 days.
         </p>
@@ -69,8 +63,8 @@ export default function Privacy() {
         <h2>Ads and analytics</h2>
         <p>
           None of these sites run ads or third-party analytics as of the
-          date above. If that changes — for example, by joining Google
-          AdSense — this page will be updated first, and this section
+          date above. If that changes (for example, by joining Google
+          AdSense), this page will be updated first, and this section
           will name exactly which service is running and link to that
           service's own privacy policy and opt-out tools (for Google
           specifically, that's{' '}
@@ -82,7 +76,7 @@ export default function Privacy() {
             how Google uses information from sites that use its services
           </a>
           ). Services like that typically use cookies to show relevant
-          ads based on your visits here and elsewhere — you're able to
+          ads based on your visits here and elsewhere. You're able to
           opt out of personalized ads through your browser and through
           Google's own settings regardless.
         </p>
@@ -91,7 +85,7 @@ export default function Privacy() {
         <p>
           These games aren't directed at children under 13, and no
           personal information is knowingly collected from anyone,
-          child or adult — there's simply nowhere on these sites to enter
+          child or adult. There's simply nowhere on these sites to enter
           any.
         </p>
 
@@ -99,15 +93,15 @@ export default function Privacy() {
         <p>
           Clearing your browser's cookies and site data for
           noodlegames.co (and its subdomains) removes everything
-          described on this page — streaks, stats, and the shared
-          cookie — instantly and completely, since none of it exists
+          described on this page (streaks, stats, and the shared
+          cookie) instantly and completely, since none of it exists
           anywhere except your own browser.
         </p>
 
         <h2>Changes to this policy</h2>
         <p>
           If what's collected or how it's used ever changes, this page
-          gets updated and the date at the top moves — there's no
+          gets updated and the date at the top moves. There's no
           separate mailing list to notify since there's no email
           collected to notify anyone at.
         </p>

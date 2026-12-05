@@ -1,22 +1,19 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { NAME_MIN, NAME_MAX, getReturnTo, isValidDisplayName } from '../lib/auth';
 import './Login.css';
-
-const DEFAULT_RETURN = 'https://noodlegames.co/';
-const NAME_MIN = 3;
-const NAME_MAX = 20;
 
 // Runs once after the OAuth provider redirects back to the hub.
 // Supabase's client auto-detects the auth code in the URL and exchanges
 // it (detectSessionInUrl defaults to true), landing the session in the
 // shared cookie set up in supabase.js. Once that resolves, a
-// first-time sign-in gets one display-name prompt here — centralized
-// on the hub so none of the 11 games need their own copy of this form
-// — then every sign-in redirects back to `return`.
+// first-time sign-in gets one display-name prompt here (centralized
+// on the hub so no game needs its own copy of this form), then every
+// sign-in redirects back to `return`.
 export default function AuthCallback() {
   const [params] = useSearchParams();
-  const returnTo = params.get('return') || DEFAULT_RETURN;
+  const returnTo = getReturnTo(params);
   const [status, setStatus] = useState('working'); // working | needsName | error
   const [name, setName] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -63,7 +60,7 @@ export default function AuthCallback() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const trimmed = name.trim();
-    if (trimmed.length < NAME_MIN || trimmed.length > NAME_MAX) return;
+    if (!isValidDisplayName(trimmed)) return;
     setSubmitting(true);
     setNameError(null);
     const { error } = await supabase.rpc('set_display_name', { p_display_name: trimmed });
@@ -105,7 +102,7 @@ export default function AuthCallback() {
             <button
               type="submit"
               className="auth-btn"
-              disabled={name.trim().length < NAME_MIN || submitting}
+              disabled={!isValidDisplayName(name) || submitting}
             >
               {submitting ? 'Saving…' : 'Continue'}
             </button>

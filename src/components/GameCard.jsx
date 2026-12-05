@@ -1,28 +1,15 @@
 import './GameCard.css'
-import { SequenceIcon, ChainLinkIcon, HunchIcon, KnotIcon, PathwaysIcon, QuillIcon, RealmIcon, TandemIcon, SwayIcon, TumbleIcon } from './GameIcons'
+import { GAME_ICONS } from './GameIcons'
 import RatingStars from './RatingStars'
-
-const iconComponents = {
-  'sequence':    SequenceIcon,
-  'chain-link':  ChainLinkIcon,
-  'hunch':       HunchIcon,
-  'knot':        KnotIcon,
-  'pathways':    PathwaysIcon,
-  'quill':       QuillIcon,
-  'realm':       RealmIcon,
-  'tandem':      TandemIcon,
-  'sway':       SwayIcon,
-  'tumble':      TumbleIcon,
-}
 
 function GameCard({ game, rating, onRate, leader }) {
   const isActive = game.status === 'active' && game.url
-  const IconComponent = iconComponents[game.id]
+  const Icon = GAME_ICONS[game.id]
 
   const body = (
     <>
       <div className="game-card__icon">
-        {IconComponent ? <IconComponent /> : game.icon}
+        {Icon && <Icon />}
       </div>
       <div className="game-card__body">
         <h3 className="game-card__title">{game.title}</h3>

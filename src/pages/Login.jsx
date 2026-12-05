@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { HUB_AUTH_CALLBACK, getReturnTo } from '../lib/auth';
 import './Login.css';
 
 const GoogleIcon = () => (
@@ -18,16 +19,14 @@ const GitHubIcon = () => (
   </svg>
 );
 
-// Only the hub ever runs the actual OAuth flow — every game's "Sign
-// in" button just navigates here with its own URL as `return`, then
-// gets redirected back once /auth/callback has a session. See
+// Only the hub ever runs the actual OAuth flow. Every game's "Sign in"
+// button just navigates here with its own URL as `return`, then gets
+// redirected back once /auth/callback has a session. See
 // LEADERBOARD_DESIGN.md's "All-Time Leaderboard" section.
-const HUB_AUTH_CALLBACK = 'https://noodlegames.co/auth/callback';
-const DEFAULT_RETURN = 'https://noodlegames.co/';
 
 export default function Login() {
   const [params] = useSearchParams();
-  const returnTo = params.get('return') || DEFAULT_RETURN;
+  const returnTo = getReturnTo(params);
   const [busy, setBusy] = useState(null); // null | 'google' | 'github'
 
   const handleSignIn = (provider) => {
@@ -44,7 +43,7 @@ export default function Login() {
       <div className="auth-card">
         <h1>Sign in</h1>
         <p className="auth-sub">
-          Only needed for the all-time leaderboard — the daily top score
+          Only needed for the all-time leaderboard. The daily top score
           board still works without an account.
         </p>
         <button className="auth-btn" disabled={!!busy} onClick={() => handleSignIn('google')}>

@@ -1,13 +1,12 @@
 import { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { getReturnTo } from '../lib/auth';
 import './Login.css';
-
-const DEFAULT_RETURN = 'https://noodlegames.co/';
 
 export default function Logout() {
   const [params] = useSearchParams();
-  const returnTo = params.get('return') || DEFAULT_RETURN;
+  const returnTo = getReturnTo(params);
 
   useEffect(() => {
     (async () => {

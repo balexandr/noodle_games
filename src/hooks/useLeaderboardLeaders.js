@@ -14,7 +14,7 @@ export function useLeaderboardLeaders(gameIds) {
       setLoaded(true)
     })
     return () => { cancelled = true }
-    // gameIds is the static games.js list, stable across renders — fetch
+    // gameIds is the static games.js list, stable across renders, so fetch
     // once on mount, same as useGameRatings does for ratings.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

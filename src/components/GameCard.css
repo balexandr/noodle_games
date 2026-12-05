@@ -25,7 +25,7 @@
 
 /* Scoped to the link itself, not the whole card, so hovering the rating
    stars (a sibling below the link, not inside it) doesn't lift/shift the
-   card under the cursor — that shift was landing an intended star-click on
+   card under the cursor; that shift was landing an intended star-click on
    the link instead, sending first-time raters to the game by accident. */
 .game-card--active:has(.game-card__link:hover) {
   border-color: var(--color-primary);
@@ -115,22 +115,7 @@
   color: #e65100;
 }
 
-.tag--soon {
-  background: #f3f4f6;
-  color: #6b7280;
-}
-
 .tag--words {
-  background: #f3e8ff;
-  color: #7c3aed;
-}
-
-.tag--puzzle {
-  background: #ecfdf5;
-  color: #059669;
-}
-
-.tag--creative {
-  background: #fef2f2;
-  color: #dc2626;
+  background: #ffe4e6;
+  color: #be123c;
 }

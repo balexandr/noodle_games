@@ -1,4 +1,4 @@
-// Sequence — ascending bars showing ordered ranking
+// Sequence: ascending bars showing ordered ranking
 export function SequenceIcon({ size = 40 }) {
   return (
     <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
@@ -10,7 +10,7 @@ export function SequenceIcon({ size = 40 }) {
   );
 }
 
-// Chain Link — 3×3 dot grid with a highlighted path
+// Chain Link: 3×3 dot grid with a highlighted path
 export function ChainLinkIcon({ size = 40 }) {
   const grid = [
     [6,6],[24,6],[42,6],
@@ -26,19 +26,19 @@ export function ChainLinkIcon({ size = 40 }) {
         const [x2,y2] = path[i + 1];
         return (
           <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
-            stroke="#a855f7" strokeWidth="2.5" strokeLinecap="round" />
+            stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />
         );
       })}
       {grid.map(([cx,cy]) => (
         <circle key={`${cx},${cy}`} cx={cx} cy={cy}
           r={inPath.has(`${cx},${cy}`) ? 5 : 3.5}
-          fill={inPath.has(`${cx},${cy}`) ? '#a855f7' : '#d1d5db'} />
+          fill={inPath.has(`${cx},${cy}`) ? '#94a3b8' : '#d1d5db'} />
       ))}
     </svg>
   );
 }
 
-// Knot — overhand knot, one continuous rope
+// Knot: overhand knot, one continuous rope
 export function KnotIcon({ size = 40 }) {
   const C = '#e0932a';
   return (
@@ -68,7 +68,7 @@ export function KnotIcon({ size = 40 }) {
   );
 }
 
-// Pathways — two colored dot-pairs connected by right-angle flow lines
+// Pathways: two colored dot-pairs connected by right-angle flow lines
 export function PathwaysIcon({ size = 40 }) {
   const blue = '#3b82f6';
   const copper = '#d97757';
@@ -107,7 +107,7 @@ export function HunchIcon({ size = 40 }) {
   );
 }
 
-// Quill — feather pen with its nib on an ink line
+// Quill: feather pen with its nib on an ink line
 export function QuillIcon({ size = 40 }) {
   const ink = '#ffcf33';
   const light = '#f4f2ec';
@@ -121,7 +121,7 @@ export function QuillIcon({ size = 40 }) {
   );
 }
 
-// Realm — jeweled crown
+// Realm: jeweled crown
 export function RealmIcon({ size = 40 }) {
   const teal = '#14b8a6';
   const light = '#2dd4bf';
@@ -149,29 +149,6 @@ export function TandemIcon({ size = 40 }) {
       <rect x="28" y="12" width="16" height="24" rx="4" fill={bright} />
       <line x1="20" y1="24" x2="28" y2="24" stroke={bright} strokeWidth="3" strokeLinecap="round" />
       <circle cx="24" cy="24" r="3" fill={bright} />
-    </svg>
-  );
-}
-
-// Squint — dot cluster, dim at the corners, bright at the center (rebus focus)
-export function SquintIcon({ size = 40 }) {
-  const C = '#06b6d4';
-  const dots = [
-    { cx: 8,  cy: 8,  r: 5,   o: 0.2 },
-    { cx: 40, cy: 8,  r: 5,   o: 0.2 },
-    { cx: 8,  cy: 40, r: 5,   o: 0.2 },
-    { cx: 40, cy: 40, r: 5,   o: 0.2 },
-    { cx: 24, cy: 8,  r: 5.5, o: 0.5 },
-    { cx: 8,  cy: 24, r: 5.5, o: 0.5 },
-    { cx: 40, cy: 24, r: 5.5, o: 0.5 },
-    { cx: 24, cy: 40, r: 5.5, o: 0.5 },
-    { cx: 24, cy: 24, r: 6.5, o: 1.0 },
-  ];
-  return (
-    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
-      {dots.map((d, i) => (
-        <circle key={i} cx={d.cx} cy={d.cy} r={d.r} fill={C} opacity={d.o} />
-      ))}
     </svg>
   );
 }
@@ -205,3 +182,17 @@ export function TumbleIcon({ size = 40 }) {
     </svg>
   );
 }
+
+// Keyed by the game's id in src/data/games.js.
+export const GAME_ICONS = {
+  'sequence': SequenceIcon,
+  'chain-link': ChainLinkIcon,
+  'hunch': HunchIcon,
+  'knot': KnotIcon,
+  'pathways': PathwaysIcon,
+  'quill': QuillIcon,
+  'realm': RealmIcon,
+  'tandem': TandemIcon,
+  'sway': SwayIcon,
+  'tumble': TumbleIcon,
+};

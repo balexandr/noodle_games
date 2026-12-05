@@ -1,14 +1,13 @@
 import { useState } from 'react'
 import './RatingStars.css'
 
-function Star({ filled, onClick, onMouseEnter, onMouseLeave }) {
+function Star({ filled, onClick, onMouseEnter }) {
   return (
     <button
       type="button"
       className={`rating-stars__star ${filled ? 'rating-stars__star--filled' : ''}`}
       onClick={onClick}
       onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
       aria-label="Rate"
     >
       ★
@@ -27,7 +26,7 @@ function RatingStars({ avg, count, onRate }) {
 
   // Resting state shows the community average (rounded to a whole star) so
   // a visitor gets an at-a-glance read on the score without hunting for the
-  // text summary. Hovering — about to submit your own rating — temporarily
+  // text summary. Hovering (about to submit your own rating) temporarily
   // replaces that with a live preview of the value under the cursor, and an
   // unrated game just shows empty stars.
   const displayValue = hovered || (count > 0 ? Math.round(avg) : 0)
@@ -45,7 +44,6 @@ function RatingStars({ avg, count, onRate }) {
             filled={value <= displayValue}
             onClick={(e) => handleClick(value, e)}
             onMouseEnter={() => setHovered(value)}
-            onMouseLeave={() => {}}
           />
         ))}
       </div>
