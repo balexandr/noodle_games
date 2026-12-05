@@ -33,16 +33,6 @@
   box-shadow: 0 12px 32px rgba(255, 107, 53, 0.15);
 }
 
-.game-card--active::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--gradient-primary);
-  border-radius: 4px 4px 0 0;
-}
 
 .game-card--soon {
   opacity: 0.6;
@@ -97,25 +87,11 @@
 }
 
 .tag {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.25rem 0.6rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 99px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.tag--logic {
-  background: #e8f4fd;
-  color: #1976d2;
-}
-
-.tag--daily {
-  background: #fff3e0;
-  color: #e65100;
-}
-
-.tag--words {
-  background: #ffe4e6;
-  color: #be123c;
+  background: var(--color-bg, #f4f4f5);
+  color: var(--color-text-muted);
+  border: 1px solid rgba(0, 0, 0, 0.06);
 }

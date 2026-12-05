@@ -91,22 +91,15 @@ function Home() {
         <div className="container">
           <div className="hero__content">
             <h1 className="hero__title">
-              Fresh games,<br />
-              <span className="hero__highlight">served daily.</span>
+              Daily puzzles<br />
+              <span className="hero__highlight">for your noodle.</span>
             </h1>
             <p className="hero__subtitle">
-              Quick, fun mini games you can play every day. No downloads, no accounts – just play.
+              {activeGames.length} quick games, each with a fresh puzzle every day. Free, right in your browser.
             </p>
-            <a href={todaysGame.url} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
-              Jump In &amp; Play
+            <a href="#games" className="btn btn--primary">
+              See today&apos;s games
             </a>
-          </div>
-          <div className="hero__doodles">
-            <span className="doodle doodle--1">✦</span>
-            <span className="doodle doodle--2">〰️</span>
-            <span className="doodle doodle--3">✶</span>
-            <span className="doodle doodle--4">↯</span>
-            <span className="doodle doodle--5">◐</span>
           </div>
         </div>
       </section>
@@ -115,7 +108,7 @@ function Home() {
       <section className="daily">
         <div className="container">
           <div className="daily__card">
-            <div className="daily__badge">TODAY'S CHALLENGE</div>
+            <div className="daily__badge">Today&apos;s pick</div>
             <div className="daily__info">
               <h2 className="daily__title">{todaysGame.title}</h2>
               <p className="daily__desc">{todaysGame.description}</p>
@@ -169,7 +162,7 @@ function Home() {
         <div className="container">
           <h2 className="section-title">Why "Noodle"?</h2>
           <p className="about__intro">
-            Because you're using your noodle. These are the games you play when you're on the toilet, waiting for coffee, or pretending to work. No logins. No ads. No guilt. Just a couple minutes of your brain doing something fun.
+            Because you're using your noodle. These are the games you play when you're on the toilet, waiting for coffee, or pretending to work. No login required. No ads. No guilt. Just a couple minutes of your brain doing something fun.
           </p>
           <div className="about__features">
             <div className="feature">

@@ -39,7 +39,7 @@
   display: inline-block;
   padding: 0.7rem 1.5rem;
   border-radius: var(--radius-md);
-  background: var(--gradient-primary);
+  background: var(--color-primary);
   color: #fff;
   font-weight: 600;
   text-decoration: none;

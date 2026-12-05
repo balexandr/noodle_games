@@ -9,7 +9,7 @@ function Footer() {
         <span className="footer-logo">
           <NoodleLogoIcon size={22} /> NoodleGames
         </span>
-        <p className="footer-tagline">Fresh games, served daily.</p>
+        <p className="footer-tagline">Daily puzzles for your noodle.</p>
         <Link to="/privacy" className="footer-privacy-link">Privacy Policy</Link>
         <p className="footer-copyright">© {new Date().getFullYear()} NoodleGames.co</p>
       </div>

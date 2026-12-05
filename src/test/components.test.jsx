@@ -23,7 +23,9 @@ describe('GameCard', () => {
     expect(link.getAttribute('href')).toBe(game.url)
     expect(link.getAttribute('target')).toBe('_blank')
     expect(container.querySelector('.game-card__icon svg')).not.toBeNull()
-    for (const tag of game.tags) expect(screen.getByText(tag)).toBeTruthy()
+    // Every game is daily, so the card hides that tag and shows only genres.
+    for (const tag of game.tags.filter((t) => t !== 'Daily')) expect(screen.getByText(tag)).toBeTruthy()
+    expect(screen.queryByText('Daily')).toBeNull()
     expect(screen.getByText('Be the first to rate')).toBeTruthy()
   })
 

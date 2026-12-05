@@ -28,8 +28,8 @@ function GameCard({ game, rating, onRate, leader }) {
         </div>
       )}
       <div className="game-card__tags">
-        {game.tags.map(tag => (
-          <span key={tag} className={`tag tag--${tag.toLowerCase()}`}>{tag}</span>
+        {game.tags.filter(tag => tag !== 'Daily').map(tag => (
+          <span key={tag} className="tag">{tag}</span>
         ))}
       </div>
     </>
