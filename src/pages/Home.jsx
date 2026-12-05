@@ -5,6 +5,8 @@ import { games } from '../data/games'
 import { sortByNewest, sortByRating } from '../utils/sortGames'
 import { useGameRatings } from '../hooks/useGameRatings'
 import { useLeaderboardLeaders } from '../hooks/useLeaderboardLeaders'
+import { useCompletedToday } from '../hooks/useCompletedToday'
+import { isInstalled } from '../utils/installed'
 import './Home.css'
 
 // Injected client-side (not baked into index.html) so it can never drift out
@@ -71,12 +73,20 @@ const activeGames = games.filter((g) => g.status === 'active')
 const activeGameIds = activeGames.map((g) => g.id)
 const newestGames = sortByNewest(games)
 const todaysGame = activeGames.at(-1)
+const installed = isInstalled()
+
+function todayLabel() {
+  return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
+}
 
 function Home() {
   useStructuredData(activeGames)
 
   const { stats, submitRating } = useGameRatings()
   const { leaders } = useLeaderboardLeaders(activeGameIds)
+  const done = useCompletedToday(activeGameIds)
+  const doneCount = done.size
+  const progress = `${doneCount} of ${activeGames.length} done today`
   const [sortBy, setSortBy] = useState('newest')
 
   const sortedGames = useMemo(
@@ -86,46 +96,58 @@ function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="hero">
-        <div className="container">
-          <div className="hero__content">
-            <h1 className="hero__title">
-              Daily puzzles<br />
-              <span className="hero__highlight">for your noodle.</span>
-            </h1>
-            <p className="hero__subtitle">
-              {activeGames.length} quick games, each with a fresh puzzle every day. Free, right in your browser.
-            </p>
-            <a href="#games" className="btn btn--primary">
-              See today&apos;s games
-            </a>
+      {installed ? (
+        <section className="today">
+          <div className="container">
+            <p className="today__date">{todayLabel()}</p>
+            <h1 className="today__title">Today&apos;s puzzles</h1>
+            <p className="today__progress">{progress}</p>
           </div>
-        </div>
-      </section>
-
-      {/* Daily Challenge */}
-      <section className="daily">
-        <div className="container">
-          <div className="daily__card">
-            <div className="daily__badge">Today&apos;s pick</div>
-            <div className="daily__info">
-              <h2 className="daily__title">{todaysGame.title}</h2>
-              <p className="daily__desc">{todaysGame.description}</p>
+        </section>
+      ) : (
+        <>
+          {/* Hero */}
+          <section className="hero">
+            <div className="container">
+              <div className="hero__content">
+                <h1 className="hero__title">
+                  Daily puzzles<br />
+                  <span className="hero__highlight">for your noodle.</span>
+                </h1>
+                <p className="hero__subtitle">
+                  {activeGames.length} quick games, each with a fresh puzzle every day. Free, right in your browser.
+                </p>
+                <a href="#games" className="btn btn--primary">
+                  See today&apos;s games
+                </a>
+              </div>
             </div>
-            <a href={todaysGame.url} target="_blank" rel="noopener noreferrer" className="btn btn--play">
-              <span className="btn__play-icon">▶</span> Play Now
-            </a>
-          </div>
-        </div>
-      </section>
+          </section>
+
+          {/* Daily Challenge */}
+          <section className="daily">
+            <div className="container">
+              <div className="daily__card">
+                <div className="daily__badge">Today&apos;s pick</div>
+                <div className="daily__info">
+                  <h2 className="daily__title">{todaysGame.title}</h2>
+                  <p className="daily__desc">{todaysGame.description}</p>
+                </div>
+                <a href={todaysGame.url} target="_blank" rel="noopener noreferrer" className="btn btn--play">
+                  <span className="btn__play-icon">▶</span> Play Now
+                </a>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* Games Grid */}
       <section id="games" className="games">
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">All Games</h2>
-            <p className="section-subtitle">Pick a game, any game.</p>
+            <p className="section-subtitle">{doneCount > 0 && !installed ? progress : 'Pick a game, any game.'}</p>
             <div className="sort-toggle" role="group" aria-label="Sort games">
               <button
                 type="button"
@@ -151,38 +173,43 @@ function Home() {
                 rating={stats[game.id]}
                 onRate={submitRating}
                 leader={leaders[game.id]}
+                done={done.has(game.id)}
               />
             ))}
           </div>
         </div>
       </section>
 
-      {/* About */}
-      <section id="about" className="about">
-        <div className="container">
-          <h2 className="section-title">Why "Noodle"?</h2>
-          <p className="about__intro">
-            Because you're using your noodle. These are the games you play when you're on the toilet, waiting for coffee, or pretending to work. No login required. No ads. No guilt. Just a couple minutes of your brain doing something fun.
-          </p>
-          <div className="about__features">
-            <div className="feature">
-              <span className="feature__icon"><ToiletIcon /></span>
-              <h3>Toilet-length</h3>
-              <p>Every game is designed to finish before your legs go numb.</p>
+      {!installed && (
+        <>
+          {/* About */}
+          <section id="about" className="about">
+            <div className="container">
+              <h2 className="section-title">Why "Noodle"?</h2>
+              <p className="about__intro">
+                Because you're using your noodle. These are the games you play when you're on the toilet, waiting for coffee, or pretending to work. No login required. No ads. No guilt. Just a couple minutes of your brain doing something fun.
+              </p>
+              <div className="about__features">
+                <div className="feature">
+                  <span className="feature__icon"><ToiletIcon /></span>
+                  <h3>Toilet-length</h3>
+                  <p>Every game is designed to finish before your legs go numb.</p>
+                </div>
+                <div className="feature">
+                  <span className="feature__icon"><JoystickIcon /></span>
+                  <h3>Actually fun</h3>
+                  <p>Not "educational game" fun. Real fun. The kind where you accidentally play 3 rounds.</p>
+                </div>
+                <div className="feature">
+                  <span className="feature__icon"><RocketIcon /></span>
+                  <h3>New stuff regularly</h3>
+                  <p>We keep building weird little games. They show up here when they're ready.</p>
+                </div>
+              </div>
             </div>
-            <div className="feature">
-              <span className="feature__icon"><JoystickIcon /></span>
-              <h3>Actually fun</h3>
-              <p>Not "educational game" fun. Real fun. The kind where you accidentally play 3 rounds.</p>
-            </div>
-            <div className="feature">
-              <span className="feature__icon"><RocketIcon /></span>
-              <h3>New stuff regularly</h3>
-              <p>We keep building weird little games. They show up here when they're ready.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+          </section>
+        </>
+      )}
     </>
   )
 }

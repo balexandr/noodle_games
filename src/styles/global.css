@@ -133,3 +133,32 @@ html {
     grid-template-columns: 1fr;
   }
 }
+
+/* === App feel (see APP_FEEL.md, HUB_APP.md) === */
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  min-height: 100dvh;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+:where(button, .btn):not(:disabled) {
+  transition: scale 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:where(button, .btn):not(:disabled):active {
+  scale: 0.96;
+  transition-duration: 0.06s;
+}
+
+/* Installed on the home screen: no rubber-band or pull-to-refresh. */
+.installed,
+.installed body {
+  overscroll-behavior: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, .btn):not(:disabled):active { scale: none; }
+}

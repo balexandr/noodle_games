@@ -200,3 +200,38 @@
   background: var(--color-primary);
   color: white;
 }
+
+/* Installed-app home (HUB_APP.md): compact header instead of the hero. */
+.today {
+  padding: 1.75rem 0 0.25rem;
+}
+
+.today__date {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.today__title {
+  margin: 0.1rem 0 0;
+  font-size: 2rem;
+  color: var(--color-text);
+}
+
+.today__progress {
+  margin: 0.35rem 0 0;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.installed .games {
+  padding-top: 1.5rem;
+}
+
+/* Installed: the Today header replaces these, and #about isn't rendered. */
+.installed .nav-link,
+.installed .games .section-title,
+.installed .games .section-subtitle {
+  display: none;
+}

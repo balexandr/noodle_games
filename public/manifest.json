@@ -1,7 +1,7 @@
 {
   "name": "NoodleGames",
   "short_name": "Noodle",
-  "description": "Fresh mini games, served daily.",
+  "description": "Daily puzzles for your noodle. Quick games with a fresh puzzle every day.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fefefe",

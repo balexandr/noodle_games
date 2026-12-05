@@ -1,8 +1,5 @@
 import { supabase } from '../lib/supabase'
-
-function getTodayKey() {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date())
-}
+import { getTodayKey } from './dateKey'
 
 function isBetter(a, b, direction) {
   return direction === 'asc' ? a < b : a > b
