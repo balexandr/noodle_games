@@ -8,7 +8,7 @@ const GAME_DOMAINS = games
   .map((g) => new URL(g.url).hostname);
 
 export default function Privacy() {
-  const updated = 'December 4, 2026';
+  const updated = 'December 5, 2026';
 
   return (
     <div className="privacy">
@@ -29,35 +29,73 @@ export default function Privacy() {
 
         <h2>The short version</h2>
         <p>
-          There's no account to make and nothing to sign up for. Nobody's
-          name, email, or identity is ever collected. What's stored is
-          strictly local gameplay bookkeeping (today's puzzle progress,
-          your streak) plus one small cookie that lets the "share all"
-          button on each game know which other games you've already
-          finished today. If ads or analytics get added later, this page
-          will say so. Nothing runs today beyond what's described below.
+          You can play every game without an account. Playing anonymously,
+          your progress and stats stay in your own browser. A few optional
+          features send a small amount of data to our database: posting
+          initials to a daily leaderboard, rating a game, and signing in.
+          Signing in is the only time an email address is involved. There
+          are no ads and no third-party analytics.
         </p>
 
-        <h2>What's stored, and where</h2>
+        <h2>Stored only in your browser</h2>
         <p>
-          <strong>localStorage (per game, stays on your device):</strong>{' '}
-          each game saves its own puzzle progress and stats (streak,
-          best time, win rate, etc.) in your browser's localStorage.
-          This never leaves your device and is never sent to us or
-          anyone else; it's just how the game remembers you between
-          visits, the same way it would on any device that supported no
-          accounts at all.
+          <strong>localStorage (per game):</strong> each game saves today's
+          puzzle progress and your stats (streak, best time, etc.) in your
+          browser. This stays on your device.
         </p>
         <p>
-          <strong>One cross-game cookie:</strong> because each game lives
-          on its own subdomain, we use a single cookie scoped to{' '}
-          <code>.noodlegames.co</code> so the "Share all completed" button
-          on any game can tell how many of today's puzzles you've
-          finished across the others. It stores only a game id, a date,
-          and the plain-text result you'd already be sharing yourself
-          (e.g. "Sequence #5 2/3"). No identity, no cross-site tracking
-          beyond this one family of games, and it expires automatically
-          after 2 days.
+          <strong>Share-all cookie:</strong> a cookie scoped to{' '}
+          <code>.noodlegames.co</code> lets the "Share all completed" button
+          on any game see which of today's puzzles you've finished. It holds
+          only a game id, a date, and the result text you'd share yourself
+          (e.g. "Sequence #5 2/3"), and it expires after 2 days.
+        </p>
+        <p>
+          <strong>Device id:</strong> a random id is created in your browser
+          so the leaderboard and ratings can tell one player's entries apart.
+          It is not tied to your name, email, or any other site.
+        </p>
+
+        <h2>Sent to our database (only if you use these features)</h2>
+        <p>
+          Our database is hosted by{' '}
+          <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">
+            Supabase
+          </a>
+          .
+        </p>
+        <ul>
+          <li>
+            <strong>Daily leaderboards:</strong> if you post a top score,
+            we store the initials you type, your score, the date, and your
+            device id. Initials and scores are shown publicly on that day's
+            board.
+          </li>
+          <li>
+            <strong>Game ratings:</strong> the star rating you give a game,
+            with your device id, so each device counts once. Only the average
+            and count are shown.
+          </li>
+          <li>
+            <strong>Optional account:</strong> you can sign in with Google or
+            GitHub. We receive your email address and an account id from that
+            provider. We never see your password. With an account we also
+            store the display name and avatar you choose, your all-time
+            leaderboard scores, and your play history (game, date, result,
+            and score text). Your display name, avatar, and all-time scores
+            are shown publicly on the all-time boards. Your email is never
+            shown or shared.
+          </li>
+          <li>
+            <strong>Sign-in cookie:</strong> while you're signed in, a cookie
+            scoped to <code>.noodlegames.co</code> keeps you signed in across
+            the games. It lasts up to 100 days, and signing out removes it.
+          </li>
+        </ul>
+        <p>
+          Like any website, our host (GitHub Pages) and Supabase may keep
+          standard server logs, such as IP addresses, for security and
+          operation. We don't sell or share your data with anyone.
         </p>
 
         <h2>Ads and analytics</h2>
@@ -83,27 +121,26 @@ export default function Privacy() {
 
         <h2>Children's privacy</h2>
         <p>
-          These games aren't directed at children under 13, and no
-          personal information is knowingly collected from anyone,
-          child or adult. There's simply nowhere on these sites to enter
-          any.
+          These games aren't directed at children under 13, and we don't
+          knowingly collect personal information from children under 13.
+          If you believe a child has created an account, contact us and
+          we'll delete it.
         </p>
 
         <h2>Your choices</h2>
         <p>
-          Clearing your browser's cookies and site data for
-          noodlegames.co (and its subdomains) removes everything
-          described on this page (streaks, stats, and the shared
-          cookie) instantly and completely, since none of it exists
-          anywhere except your own browser.
+          Clearing your browser's cookies and site data for noodlegames.co
+          (and its subdomains) removes everything stored in your browser:
+          streaks, stats, the device id, and both cookies. To delete your
+          account and everything tied to it (profile, all-time scores, play
+          history), or to remove a leaderboard entry or rating, contact us
+          below and we'll take care of it.
         </p>
 
         <h2>Changes to this policy</h2>
         <p>
-          If what's collected or how it's used ever changes, this page
-          gets updated and the date at the top moves. There's no
-          separate mailing list to notify since there's no email
-          collected to notify anyone at.
+          If what's collected or how it's used changes, this page gets
+          updated and the date at the top moves.
         </p>
 
         <h2>Contact</h2>
