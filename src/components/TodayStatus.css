@@ -12,7 +12,7 @@
 
 .today-status__progress {
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .today-status__streak {
@@ -35,7 +35,7 @@
   border: none;
   border-radius: var(--radius-full);
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
   font-family: var(--font-body);
   font-size: 0.9rem;
   font-weight: 700;

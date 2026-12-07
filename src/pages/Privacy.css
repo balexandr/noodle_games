@@ -16,7 +16,7 @@
 }
 
 .privacy-back:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .privacy h1 {

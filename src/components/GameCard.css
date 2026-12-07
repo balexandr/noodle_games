@@ -71,7 +71,7 @@
   width: 14px;
   height: 14px;
   flex-shrink: 0;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .game-card__leader-text strong {

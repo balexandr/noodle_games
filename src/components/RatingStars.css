@@ -8,13 +8,19 @@
 
 .rating-stars__control {
   display: flex;
-  gap: 0.15rem;
+  gap: 0;
 }
 
 .rating-stars__star {
   background: none;
   border: none;
-  padding: 0.1rem;
+  /* 28px tap target (WCAG 2.5.8 asks for 24px). */
+  min-width: 28px;
+  min-height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   font-size: 1.1rem;
   line-height: 1;
   color: var(--color-border);

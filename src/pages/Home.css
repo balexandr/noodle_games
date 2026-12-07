@@ -20,7 +20,7 @@
 }
 
 .hero__highlight {
-  color: var(--color-primary);
+  color: var(--color-primary-large);
 }
 
 .hero__subtitle {
@@ -43,7 +43,7 @@
   display: flex;
   align-items: center;
   gap: 2rem;
-  color: white;
+  color: var(--color-on-primary);
   flex-wrap: wrap;
 }
 
@@ -76,7 +76,7 @@
 
 .btn--play {
   background: white;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 600;
   padding: 0.75rem 1.5rem;
   border-radius: 99px;
@@ -198,7 +198,7 @@
 
 .sort-toggle__btn--active {
   background: var(--color-primary);
-  color: white;
+  color: var(--color-on-primary);
 }
 
 /* Installed-app home (HUB_APP.md): compact header instead of the hero. */
@@ -226,7 +226,16 @@
 
 /* Installed: the Today header replaces these, and #about isn't rendered. */
 .installed .nav-link,
-.installed .games .section-title,
 .installed .games .section-subtitle {
   display: none;
+}
+
+/* Kept for screen readers so headings still step h1 > h2 > h3. */
+.installed .games .section-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
