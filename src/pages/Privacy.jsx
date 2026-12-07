@@ -48,7 +48,14 @@ export default function Privacy() {
           <code>.noodlegames.co</code> lets the "Share all completed" button
           on any game see which of today's puzzles you've finished. It holds
           only a game id, a date, and the result text you'd share yourself
-          (e.g. "Sequence #5 2/3"), and it expires after 2 days.
+          (e.g. "Sequence #5 2/3"), and it expires after 2 days. The
+          NoodleGames home page reads the same cookie to mark games "Done
+          today" and to share all your results at once.
+        </p>
+        <p>
+          <strong>Days played (home page):</strong> the NoodleGames home page
+          keeps a list of the dates you finished at least one game, in your
+          browser, to show your daily streak. It holds only dates.
         </p>
         <p>
           <strong>Device id:</strong> a random id is created in your browser

@@ -1,0 +1,43 @@
+.today-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.today-status__lines p {
+  margin: 0;
+}
+
+.today-status__progress {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.today-status__streak {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.today-status__streak svg {
+  color: #f97316;
+  flex-shrink: 0;
+}
+
+.today-status__share {
+  flex-shrink: 0;
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}

@@ -6,6 +6,9 @@ import { sortByNewest, sortByRating } from '../utils/sortGames'
 import { useGameRatings } from '../hooks/useGameRatings'
 import { useLeaderboardLeaders } from '../hooks/useLeaderboardLeaders'
 import { useCompletedToday } from '../hooks/useCompletedToday'
+import { useStreak } from '../hooks/useStreak'
+import TodayStatus from '../components/TodayStatus'
+import { buildShareAllText } from '../utils/shareAll'
 import { isInstalled } from '../utils/installed'
 import './Home.css'
 
@@ -86,7 +89,16 @@ function Home() {
   const { leaders } = useLeaderboardLeaders(activeGameIds)
   const done = useCompletedToday(activeGameIds)
   const doneCount = done.size
-  const progress = `${doneCount} of ${activeGames.length} done today`
+  const streak = useStreak(activeGameIds, [...done].sort().join(','))
+  const status = (showProgress) => (
+    <TodayStatus
+      doneCount={doneCount}
+      total={activeGames.length}
+      streak={streak}
+      getShareText={() => buildShareAllText(activeGameIds)}
+      showProgress={showProgress}
+    />
+  )
   const [sortBy, setSortBy] = useState('newest')
 
   const sortedGames = useMemo(
@@ -101,7 +113,7 @@ function Home() {
           <div className="container">
             <p className="today__date">{todayLabel()}</p>
             <h1 className="today__title">Today&apos;s puzzles</h1>
-            <p className="today__progress">{progress}</p>
+            {status(true)}
           </div>
         </section>
       ) : (
@@ -147,7 +159,8 @@ function Home() {
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">All Games</h2>
-            <p className="section-subtitle">{doneCount > 0 && !installed ? progress : 'Pick a game, any game.'}</p>
+            <p className="section-subtitle">Pick a game, any game.</p>
+            {!installed && (doneCount > 0 || streak.count > 0) && status(doneCount > 0)}
             <div className="sort-toggle" role="group" aria-label="Sort games">
               <button
                 type="button"

@@ -219,11 +219,6 @@
   color: var(--color-text);
 }
 
-.today__progress {
-  margin: 0.35rem 0 0;
-  font-weight: 600;
-  color: var(--color-primary);
-}
 
 .installed .games {
   padding-top: 1.5rem;

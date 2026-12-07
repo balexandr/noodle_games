@@ -1,0 +1,48 @@
+import { useState } from 'react'
+import { shareText } from '../utils/shareText'
+import './TodayStatus.css'
+
+function FlameIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+      <path
+        d="M12 3c.5 3-2.5 4.5-2.5 7.5A2.5 2.5 0 0 0 12 13c1.6 0 2.4-1.3 2-3 2.2 1.4 4 3.7 4 6.5A6 6 0 0 1 6 16.5C6 11 11 9 12 3Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+// Today's progress, the cross-game streak, and Share all (HUB_APP.md phase 2).
+function TodayStatus({ doneCount, total, streak, getShareText, showProgress = true }) {
+  const [copied, setCopied] = useState(false)
+
+  const share = async () => {
+    const text = getShareText()
+    if (!text) return
+    if ((await shareText(text)) === 'shared') return
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2500)
+  }
+
+  return (
+    <div className="today-status">
+      <div className="today-status__lines">
+        {showProgress && <p className="today-status__progress">{doneCount} of {total} done today</p>}
+        {streak.count > 0 && (
+          <p className="today-status__streak">
+            <FlameIcon />
+            {streak.count}-day streak{!streak.playedToday && ', play today to keep it'}
+          </p>
+        )}
+      </div>
+      {doneCount > 0 && (
+        <button type="button" className="today-status__share" onClick={share}>
+          {copied ? 'Copied' : 'Share all'}
+        </button>
+      )}
+    </div>
+  )
+}
+
+export default TodayStatus

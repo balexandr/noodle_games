@@ -29,9 +29,32 @@ like the app's home, not a marketing site.
    `noodle-share-<id>` cookie (`{date, text}`) the games already write for
    Share All. Hub id `chain-link` maps to cookie id `chainlink`. Re-read on
    `visibilitychange` so it updates when you come back from a game.
-   Caveat: iOS home-screen apps have their own storage, separate from Safari,
-   so checks may not appear in installed mode on iPhone; they work in the
-   browser. Verify on a device.
+   Verified on a real iPhone (2026-12-07): checks show in the installed app
+   after finishing a game in the in-app sheet.
 3. **App feel** on every page of the hub: no tap flash, press squish on
    buttons and cards, `viewport-fit=cover` + safe-area padding.
 4. **Manifest**: description updated to the new copy.
+
+## Phase 2: Share all + daily streak (2026-12-07)
+
+### Share all from the hub
+- Button next to "N of 10 done today" (browser and installed), shown once at
+  least one game is done.
+- Text is identical to the games' own Share All (`shareAll.js`): header
+  `Noodle Games: N/10 solved today 🍜`, then each game's share text in the
+  games' roster order, from the shared `noodle-share-<id>` cookies.
+- Native share sheet, else clipboard ("Copied"), same helper as the games.
+
+### Cross-game daily streak
+- Counts consecutive days with at least one NoodleGame finished.
+- Sources, merged:
+  - **Signed in:** `game_history` dates (RLS: own rows only; the hub's profile
+    page already reads it).
+  - **Everyone:** a hub-local log (`noodle-days-played` in localStorage). Each
+    visit records every date found in the shared cookies (today, and yesterday
+    since they live 2 days), so opening the hub the next morning still counts.
+    Signed-out play only counts days the hub got to see.
+- Alive if today or yesterday has a play. Shown as "N-day streak"; if today
+  isn't played yet: "N-day streak, play today to keep it". Hidden at 0.
+- The installed iPhone app has its own storage, so its local log is separate
+  from Safari's; signed-in players get the server count everywhere.
