@@ -152,58 +152,56 @@
   font-size: 0.85rem;
 }
 
-.profile-history {
+.profile-best {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  max-height: 320px;
-  overflow-y: auto;
 }
 
-.profile-history-row {
+.profile-best-row {
   display: grid;
-  grid-template-columns: 72px 1fr auto auto;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "game score"
+    "game meta";
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 0.5rem;
+  column-gap: 0.75rem;
+  padding: 0.55rem 0.6rem;
   border-radius: var(--radius-sm);
-  font-size: 0.82rem;
 }
 
-.profile-history-row:nth-child(odd) {
+.profile-best-row:nth-child(odd) {
   background: var(--color-bg);
 }
 
-.profile-history-date {
-  color: var(--color-text-muted);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.75rem;
-}
-
-.profile-history-game {
+.profile-best-game {
+  grid-area: game;
   font-weight: 600;
+  font-size: 0.92rem;
 }
 
-.profile-history-outcome {
+.profile-best-score {
+  grid-area: score;
+  justify-self: end;
   font-weight: 700;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.profile-history-won {
-  color: #16a34a;
-}
-
-.profile-history-lost {
-  color: #dc2626;
-}
-
-.profile-history-score {
+  font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
+}
+
+.profile-best-meta {
+  grid-area: meta;
+  justify-self: end;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.profile-best-none {
+  grid-row: 1 / span 2;
+  justify-self: end;
+  font-size: 0.8rem;
   color: var(--color-text-muted);
 }
 
@@ -217,15 +215,4 @@
 
 .profile-back:hover {
   color: var(--color-primary-text);
-}
-
-@media (max-width: 420px) {
-  .profile-history-row {
-    grid-template-columns: 1fr auto;
-    row-gap: 0.1rem;
-  }
-
-  .profile-history-date {
-    grid-column: 1 / -1;
-  }
 }

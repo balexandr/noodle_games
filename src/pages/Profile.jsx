@@ -5,9 +5,15 @@ import { NAME_MAX, isValidDisplayName } from '../lib/auth';
 import { useAuthUser } from '../hooks/useAuthUser';
 import { Avatar, AVATAR_IDS } from '../components/Avatar';
 import { games } from '../data/games';
+import { bestResults } from '../utils/bestResults';
 import './Profile.css';
 
-const gamesById = Object.fromEntries(games.map((g) => [g.id, g]));
+const activeGames = games.filter((g) => g.status === 'active');
+const activeIds = activeGames.map((g) => g.id);
+
+function shortDate(dateKey) {
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${dateKey}T12:00:00Z`));
+}
 
 export default function Profile() {
   const user = useAuthUser();
@@ -153,31 +159,34 @@ export default function Profile() {
           ))}
         </div>
 
-        <p className="profile-section-label">Game history</p>
+        <p className="profile-section-label">Best results</p>
         {history === null && <p className="profile-loading">Loading…</p>}
         {historyError && (
-          <p className="profile-empty">Couldn&apos;t load your game history right now. Your games are still saved.</p>
+          <p className="profile-empty">Couldn&apos;t load your results right now. Your games are still saved.</p>
         )}
-        {!historyError && history && history.length === 0 && (
-          <p className="profile-empty">Nothing yet. Play a game signed in and it&apos;ll show up here.</p>
-        )}
-        {history && history.length > 0 && (
-          <ul className="profile-history">
-            {history.map((row) => {
-              const game = gamesById[row.game_id];
-              return (
-                <li key={`${row.game_id}-${row.date}`} className="profile-history-row">
-                  <span className="profile-history-date">{row.date}</span>
-                  <span className="profile-history-game">{game?.title || row.game_id}</span>
-                  <span className={`profile-history-outcome profile-history-${row.outcome}`}>
-                    {row.outcome === 'won' ? 'Won' : 'Lost'}
-                  </span>
-                  <span className="profile-history-score">{row.score_display}</span>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+        {!historyError && history && (() => {
+          const results = bestResults(history, activeIds);
+          return (
+            <ul className="profile-best">
+              {activeGames.map((g) => {
+                const { best, played } = results[g.id];
+                return (
+                  <li key={g.id} className="profile-best-row">
+                    <span className="profile-best-game">{g.title}</span>
+                    {best ? (
+                      <>
+                        <span className="profile-best-score">{best.score_display}</span>
+                        <span className="profile-best-meta">{shortDate(best.date)} · {played} played</span>
+                      </>
+                    ) : (
+                      <span className="profile-best-none">{played > 0 ? `No wins yet · ${played} played` : 'Not played yet'}</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          );
+        })()}
 
         <Link to="/" className="profile-back">← Back to NoodleGames</Link>
       </div>
