@@ -31,12 +31,15 @@ logotype contrast (game titles, NoodleGames wordmark), which WCAG 1.4.3 exempts.
 | Small tap targets | Footer links and Quill clue rows at least 24px; hub rating stars 28px. |
 | Misc | Tumble star rows get `role="img"`; Knot's locked card and tutorial demo colors; hub footer copyright; installed hub keeps the "All Games" heading for screen readers. |
 
-## Known gap (needs a design decision)
+## Known gap, kept on purpose
 
 WCAG 2.2 AA 2.5.7 (dragging needs a single-pointer alternative) and 2.1.1
 (keyboard, Level A):
 - **Sequence**: drag to reorder; keyboard works (dnd-kit), no tap alternative.
 - **Pathways, Chain Link**: drag only; no tap or keyboard play.
 - Sway and Tumble already offer tap-to-pick, tap-to-place.
-Chain Link's "lift your finger and the path resets" rule is deliberate, so a tap
-mode changes the game and is the user's call.
+
+User decision (2026-12-07): no accessibility change may alter game mechanics.
+Pathways already uses a tap on a dot to restart that path, and Chain Link's
+"lift your finger and the path resets" rule is deliberate, so tap modes stay
+out. Revisit only with the user.
