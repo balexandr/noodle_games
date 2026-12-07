@@ -93,7 +93,7 @@ export const games = [
   },
   {
     id: 'taper',
-    launched: '2026-12-07',
+    launched: '2026-12-08',
     title: 'Taper',
     description: 'Pluck one letter at a time, and every step must still be a word. Taper the daily word down as far as it goes.',
     status: 'active',
