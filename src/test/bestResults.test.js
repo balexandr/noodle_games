@@ -27,6 +27,11 @@ describe('bestResults', () => {
     expect(best([row('hunch', '2026-12-01', 'Clue 3 · 00:20'), row('hunch', '2026-12-02', 'Clue 1 · 01:00'), row('hunch', '2026-12-03', 'Clue 1 · 00:50')], 'hunch')).toBe('Clue 1 · 00:50')
   })
 
+  it('Taper: clean beats slips, then fastest', () => {
+    expect(best([row('taper', '2026-12-07', '2 slips · 00:30'), row('taper', '2026-12-08', 'Clean · 02:00'), row('taper', '2026-12-09', 'Clean · 01:10')], 'taper')).toBe('Clean · 01:10')
+    expect(best([row('taper', '2026-12-07', '3 slips · 00:30'), row('taper', '2026-12-08', '1 slip · 05:00')], 'taper')).toBe('1 slip · 05:00')
+  })
+
   it('Tumble: fewest moves; Tandem: most pairs', () => {
     expect(best([row('tumble', '2026-12-01', '12 moves · 01:00'), row('tumble', '2026-12-02', '10 moves · 03:00')], 'tumble')).toBe('10 moves · 03:00')
     expect(best([row('tandem', '2026-12-01', '9 pairs · 01:00'), row('tandem', '2026-12-02', '14 pairs · 02:00')], 'tandem')).toBe('14 pairs · 02:00')

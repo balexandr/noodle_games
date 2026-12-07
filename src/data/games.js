@@ -91,4 +91,13 @@ export const games = [
     tags: ['Words', 'Logic', 'Daily'],
     url: 'https://sway.noodlegames.co',
   },
+  {
+    id: 'taper',
+    launched: '2026-12-07',
+    title: 'Taper',
+    description: 'Pluck one letter at a time, and every step must still be a word. Taper the daily word down as far as it goes.',
+    status: 'active',
+    tags: ['Words', 'Daily'],
+    url: 'https://taper.noodlegames.co',
+  },
 ]

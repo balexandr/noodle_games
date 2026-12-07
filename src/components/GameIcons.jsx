@@ -183,6 +183,22 @@ export function TumbleIcon({ size = 40 }) {
   );
 }
 
+// Taper: rows of tiles narrowing to one, faded where letters were plucked
+export function TaperIcon({ size = 40 }) {
+  const green = '#4ade80';
+  const row = (n, y, opacity) => Array.from({ length: n }, (_, i) => {
+    const w = 7, gap = 1.6, x = 24 - (n * w + (n - 1) * gap) / 2 + i * (w + gap);
+    return <rect key={`${y}-${i}`} x={x} y={y} width={w} height={9} rx={2} fill={green} opacity={opacity} />;
+  });
+  return (
+    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
+      {row(5, 7, 0.3)}
+      {row(3, 19.5, 0.6)}
+      {row(1, 32, 1)}
+    </svg>
+  );
+}
+
 // Keyed by the game's id in src/data/games.js.
 export const GAME_ICONS = {
   'sequence': SequenceIcon,
@@ -195,4 +211,5 @@ export const GAME_ICONS = {
   'tandem': TandemIcon,
   'sway': SwayIcon,
   'tumble': TumbleIcon,
+  'taper': TaperIcon,
 };

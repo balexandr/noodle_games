@@ -41,6 +41,12 @@ const PARSERS = {
   hunch: (t) => { const c = number(/Clue (\d+)/, t); return c == null ? null : [0, c, seconds(t) ?? Infinity] },
   // "12 moves · 01:03": fewest moves, then time.
   tumble: (t) => { const m = number(/(\d+) moves?/, t); return m == null ? null : [0, m, seconds(t) ?? Infinity] },
+  // "Clean · 00:48" or "2 slips · 01:30": fewest slips, then time.
+  taper: (t) => {
+    if (/^Clean\b/.test(t)) return [0, 0, seconds(t) ?? Infinity]
+    const s = number(/(\d+) slips?/, t)
+    return s == null ? null : [0, s, seconds(t) ?? Infinity]
+  },
   // "14 pairs · 02:30": most pairs, then time.
   tandem: (t) => { const p = number(/(\d+) pairs?/, t); return p == null ? null : [0, -p, seconds(t) ?? Infinity] },
 }
