@@ -13,6 +13,7 @@ export default function Profile() {
   const user = useAuthUser();
   const [profile, setProfile] = useState(null); // { display_name, avatar_id }
   const [history, setHistory] = useState(null);
+  const [historyError, setHistoryError] = useState(false);
 
   const [name, setName] = useState('');
   const [nameEditing, setNameEditing] = useState(false);
@@ -34,11 +35,20 @@ export default function Profile() {
   }, []);
 
   const loadHistory = useCallback(async (userId) => {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('game_history')
       .select('game_id, date, outcome, score_display')
       .eq('user_id', userId)
       .order('date', { ascending: false });
+    // A failed read must not look like "no games yet" (that hid a missing
+    // table grant for weeks). Say it failed instead.
+    if (error) {
+      console.error('game_history read failed:', error.message);
+      setHistoryError(true);
+      setHistory([]);
+      return;
+    }
+    setHistoryError(false);
     setHistory(data || []);
   }, []);
 
@@ -145,8 +155,11 @@ export default function Profile() {
 
         <p className="profile-section-label">Game history</p>
         {history === null && <p className="profile-loading">Loading…</p>}
-        {history && history.length === 0 && (
-          <p className="profile-empty">Nothing yet. Play a game signed in and it'll show up here.</p>
+        {historyError && (
+          <p className="profile-empty">Couldn&apos;t load your game history right now. Your games are still saved.</p>
+        )}
+        {!historyError && history && history.length === 0 && (
+          <p className="profile-empty">Nothing yet. Play a game signed in and it&apos;ll show up here.</p>
         )}
         {history && history.length > 0 && (
           <ul className="profile-history">

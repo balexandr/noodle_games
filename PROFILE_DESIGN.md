@@ -185,6 +185,11 @@ alter table game_history enable row level security;
 create policy "players can read their own history" on game_history
   for select using (auth.uid() = user_id);
 
+-- Table privileges are explicit in this project (no Supabase defaults), so
+-- the select policy alone does nothing: signed-in players also need SELECT.
+-- Missing until 2026-12-07, which made every profile show "Nothing yet".
+grant select on game_history to authenticated;
+
 -- No grant to anon, no insert/update policy for authenticated either
 -- — same "write only through a function" shape as everything else.
 
