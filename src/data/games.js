@@ -100,4 +100,13 @@ export const games = [
     tags: ['Words', 'Daily'],
     url: 'https://taper.noodlegames.co',
   },
+  {
+    id: 'splice',
+    launched: '2026-12-08',
+    title: 'Splice',
+    description: 'Four hidden words are cut into pieces, with decoys mixed in. Splice the pieces back together without a miss.',
+    status: 'active',
+    tags: ['Words', 'Daily'],
+    url: 'https://splice.noodlegames.co',
+  },
 ]

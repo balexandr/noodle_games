@@ -47,6 +47,12 @@ const PARSERS = {
     const s = number(/(\d+) slips?/, t)
     return s == null ? null : [0, s, seconds(t) ?? Infinity]
   },
+  // "Clean · 00:48" or "2 misses · 01:30": fewest misses, then time.
+  splice: (t) => {
+    if (/^Clean\b/.test(t)) return [0, 0, seconds(t) ?? Infinity]
+    const m = number(/(\d+) miss(?:es)?\b/, t)
+    return m == null ? null : [0, m, seconds(t) ?? Infinity]
+  },
   // "14 pairs · 02:30": most pairs, then time.
   tandem: (t) => { const p = number(/(\d+) pairs?/, t); return p == null ? null : [0, -p, seconds(t) ?? Infinity] },
 }

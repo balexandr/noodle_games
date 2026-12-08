@@ -17,7 +17,7 @@ describe('Privacy page', () => {
     const expected = games.filter((g) => g.status === 'active').map((g) => new URL(g.url).hostname)
     expect(items[0]).toBe('noodlegames.co (this site)')
     expect(items.slice(1).sort()).toEqual([...expected].sort())
-    expect(expected).toHaveLength(11)
+    expect(expected).toHaveLength(12)
   })
 
   it('mentions no removed game', () => {

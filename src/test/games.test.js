@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { games } from '../data/games'
 import { GAME_ICONS } from '../components/GameIcons'
 
-const ACTIVE_IDS = ['sequence', 'chain-link', 'hunch', 'knot', 'pathways', 'quill', 'realm', 'tandem', 'tumble', 'sway', 'taper']
+const ACTIVE_IDS = ['sequence', 'chain-link', 'hunch', 'knot', 'pathways', 'quill', 'realm', 'tandem', 'tumble', 'sway', 'taper', 'splice']
 const REMOVED_IDS = ['odd-one-out', 'odd_one_out', 'weave', 'mirror', 'squint']
 const KNOWN_TAGS = ['Logic', 'Words', 'Trivia', 'Daily']
 

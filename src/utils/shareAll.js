@@ -4,7 +4,7 @@ import { getTodayKey } from './dateKey'
 // Same order and format as every game's own "Share all completed"
 // (src/utils/shareAll.js in each game repo), so a hub share and an in-game
 // share produce identical texts.
-const ROSTER = ['pathways', 'quill', 'chain-link', 'sequence', 'knot', 'hunch', 'realm', 'tandem', 'sway', 'tumble', 'taper']
+const ROSTER = ['pathways', 'quill', 'chain-link', 'sequence', 'knot', 'hunch', 'realm', 'tandem', 'sway', 'tumble', 'taper', 'splice']
 
 export function buildShareAllText(gameIds, cookieString = document.cookie, dateKey = getTodayKey()) {
   const entries = readShareEntries(gameIds, cookieString)

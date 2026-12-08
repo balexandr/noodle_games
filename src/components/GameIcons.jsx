@@ -199,6 +199,16 @@ export function TaperIcon({ size = 40 }) {
   );
 }
 
+// Splice: two pieces joined at a slanted seam, white and tangerine
+export function SpliceIcon({ size = 40 }) {
+  return (
+    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
+      <path d="M10 13H26L22 35H10a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="#eef4f6" />
+      <path d="M29.5 13H38a4 4 0 0 1 4 4V31a4 4 0 0 1-4 4H25.5Z" fill="#ff8a3d" />
+    </svg>
+  );
+}
+
 // Keyed by the game's id in src/data/games.js.
 export const GAME_ICONS = {
   'sequence': SequenceIcon,
@@ -212,4 +222,5 @@ export const GAME_ICONS = {
   'sway': SwayIcon,
   'tumble': TumbleIcon,
   'taper': TaperIcon,
+  'splice': SpliceIcon,
 };
