@@ -46,15 +46,21 @@ like the app's home, not a marketing site.
 - Native share sheet, else clipboard ("Copied"), same helper as the games.
 
 ### Cross-game daily streak
-- Counts consecutive days with at least one NoodleGame finished.
-- Sources, merged:
-  - **Signed in:** `game_history` dates (RLS: own rows only; the hub's profile
-    page already reads it).
-  - **Everyone:** a hub-local log (`noodle-days-played` in localStorage). Each
-    visit records every date found in the shared cookies (today, and yesterday
-    since they live 2 days), so opening the hub the next morning still counts.
-    Signed-out play only counts days the hub got to see.
-- Alive if today or yesterday has a play. Shown as "N-day streak"; if today
-  isn't played yet: "N-day streak, play today to keep it". Hidden at 0.
+- A day counts once you finish **3 different games** (`STREAK_GOAL` in
+  `src/utils/streak.js`), so a growing roster never means playing everything.
+  Days before 2026-12-08 (`GOAL_FROM`) keep the old one-game rule, so the
+  change broke no one's streak.
+- Sources, merged by (date, game):
+  - **Signed in:** `game_history` (date, game_id) rows (RLS: own rows only).
+  - **Everyone:** a hub-local log (`noodle-days-games` in localStorage,
+    `{ date: [gameIds] }`). Each visit records every game found in the shared
+    cookies (today's, and yesterday's since they live 2 days), so opening the
+    hub the next morning still counts. The old `noodle-days-played` date list
+    is still read for days before 2026-12-08. Signed-out play only counts
+    games the hub got to see.
+- Alive if today or yesterday counts. Lines: "N-day streak" once today
+  counts; "N-day streak, finish X more games today to keep it"; with no
+  streak yet, "1 of 3 games toward a streak". Hidden with no streak and no
+  games today.
 - The installed iPhone app has its own storage, so its local log is separate
   from Safari's; signed-in players get the server count everywhere.

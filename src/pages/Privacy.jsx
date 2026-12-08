@@ -54,8 +54,9 @@ export default function Privacy() {
         </p>
         <p>
           <strong>Days played (home page):</strong> the NoodleGames home page
-          keeps a list of the dates you finished at least one game, in your
-          browser, to show your daily streak. It holds only dates.
+          keeps a list of the dates you finished games and which games they
+          were, in your browser, to show your daily streak (a day counts once
+          you finish 3 games). It holds only dates and game names.
         </p>
         <p>
           <strong>Device id:</strong> a random id is created in your browser

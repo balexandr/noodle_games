@@ -199,11 +199,13 @@ export function TaperIcon({ size = 40 }) {
   );
 }
 
-// Splice: two pieces joined at a slanted seam, white and tangerine
+// Splice: two pieces joined at a slanted seam, slate and tangerine. (The
+// in-game logo's left piece is white for its dark header; slate here so it
+// holds up on the hub's light cards.)
 export function SpliceIcon({ size = 40 }) {
   return (
     <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
-      <path d="M10 13H26L22 35H10a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="#eef4f6" />
+      <path d="M10 13H26L22 35H10a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" fill="#263238" />
       <path d="M29.5 13H38a4 4 0 0 1 4 4V31a4 4 0 0 1-4 4H25.5Z" fill="#ff8a3d" />
     </svg>
   );

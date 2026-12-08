@@ -13,6 +13,16 @@ function FlameIcon() {
   )
 }
 
+// "5-day streak" once today counts; otherwise how many more games today
+// keeps (or starts) it.
+export function streakLine({ count, playedToday, todayDone, goal }) {
+  const left = Math.max(0, goal - todayDone)
+  const more = `${left} more game${left === 1 ? '' : 's'}`
+  if (playedToday) return `${count}-day streak`
+  if (count > 0) return `${count}-day streak, finish ${more} today to keep it`
+  return `${todayDone} of ${goal} games toward a streak`
+}
+
 // Today's progress, the cross-game streak, and Share all (HUB_APP.md phase 2).
 function TodayStatus({ doneCount, total, streak, getShareText, showProgress = true }) {
   const [copied, setCopied] = useState(false)
@@ -29,10 +39,10 @@ function TodayStatus({ doneCount, total, streak, getShareText, showProgress = tr
     <div className="today-status">
       <div className="today-status__lines">
         {showProgress && <p className="today-status__progress">{doneCount} of {total} done today</p>}
-        {streak.count > 0 && (
+        {(streak.count > 0 || streak.todayDone > 0) && (
           <p className="today-status__streak">
             <FlameIcon />
-            {streak.count}-day streak{!streak.playedToday && ', play today to keep it'}
+            {streakLine(streak)}
           </p>
         )}
       </div>
