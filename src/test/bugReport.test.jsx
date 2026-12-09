@@ -37,6 +37,7 @@ describe('BugReport', () => {
     expect(body).toMatchObject({ access_key: BUG_REPORT_KEY, game: 'Knot', message: 'Board froze', email: 'p@example.com', subject: 'Bug report: Knot' })
     expect(body.puzzle_date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     expect(screen.getByRole('status').textContent).toMatch(/Thanks/)
+    expect(screen.queryByRole('button', { name: 'Close' })).toBe(null)
   })
 
   it('leaves out the email field when the player gives none', async () => {
