@@ -8,6 +8,9 @@ import { useLeaderboardLeaders } from '../hooks/useLeaderboardLeaders'
 import { useCompletedToday } from '../hooks/useCompletedToday'
 import { useStreak } from '../hooks/useStreak'
 import TodayStatus from '../components/TodayStatus'
+import Countdown from '../components/Countdown'
+import { getTodayKey } from '../utils/dateKey'
+import { isNewGame, pickOfTheDay } from '../utils/daily'
 import { buildShareAllText } from '../utils/shareAll'
 import { isInstalled } from '../utils/installed'
 import './Home.css'
@@ -75,7 +78,6 @@ function useStructuredData(active) {
 const activeGames = games.filter((g) => g.status === 'active')
 const activeGameIds = activeGames.map((g) => g.id)
 const newestGames = sortByNewest(games)
-const todaysGame = activeGames.at(-1)
 const installed = isInstalled()
 
 function todayLabel() {
@@ -100,6 +102,8 @@ function Home() {
     />
   )
   const [sortBy, setSortBy] = useState('newest')
+  const todayKey = getTodayKey()
+  const todaysGame = pickOfTheDay(activeGames, todayKey, done)
 
   const sortedGames = useMemo(
     () => (sortBy === 'rated' ? sortByRating(games, stats) : newestGames),
@@ -113,6 +117,7 @@ function Home() {
           <div className="container">
             <p className="today__date">{todayLabel()}</p>
             <h1 className="today__title">Today&apos;s puzzles</h1>
+            <Countdown className="today__countdown" />
             {status(true)}
           </div>
         </section>
@@ -129,9 +134,12 @@ function Home() {
                 <p className="hero__subtitle">
                   {activeGames.length} quick games, each with a fresh puzzle every day. Free, right in your browser.
                 </p>
-                <a href="#games" className="btn btn--primary">
-                  See today&apos;s games
-                </a>
+                <div className="hero__actions">
+                  <a href="#games" className="btn btn--primary">
+                    See today&apos;s games
+                  </a>
+                  <Countdown />
+                </div>
               </div>
             </div>
           </section>
@@ -187,6 +195,7 @@ function Home() {
                 onRate={submitRating}
                 leader={leaders[game.id]}
                 done={done.has(game.id)}
+                isNew={isNewGame(game, todayKey)}
               />
             ))}
           </div>

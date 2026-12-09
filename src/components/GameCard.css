@@ -51,6 +51,21 @@
   margin: 0;
 }
 
+.game-card__new {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 0.2em;
+}
+
 .game-card__desc {
   color: var(--color-text-muted);
   font-size: 0.9rem;

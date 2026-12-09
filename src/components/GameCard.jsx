@@ -2,7 +2,7 @@ import './GameCard.css'
 import { GAME_ICONS } from './GameIcons'
 import RatingStars from './RatingStars'
 
-function GameCard({ game, rating, onRate, leader, done = false }) {
+function GameCard({ game, rating, onRate, leader, done = false, isNew = false }) {
   const isActive = game.status === 'active' && game.url
   const Icon = GAME_ICONS[game.id]
 
@@ -20,7 +20,10 @@ function GameCard({ game, rating, onRate, leader, done = false }) {
         </span>
       )}
       <div className="game-card__body">
-        <h3 className="game-card__title">{game.title}</h3>
+        <h3 className="game-card__title">
+          {game.title}
+          {isNew && <span className="game-card__new">New</span>}
+        </h3>
         <p className="game-card__desc">{game.description}</p>
       </div>
       {leader && (
