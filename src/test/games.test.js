@@ -48,3 +48,11 @@ describe('games data', () => {
     for (const id of ids) expect(typeof GAME_ICONS[id]).toBe('function')
   })
 })
+
+describe('play-time estimates', () => {
+  it('every active game has a whole-minute estimate', () => {
+    for (const g of games.filter((x) => x.status === 'active')) {
+      expect(Number.isInteger(g.minutes) && g.minutes >= 1, g.id).toBe(true)
+    }
+  })
+})

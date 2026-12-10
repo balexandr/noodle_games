@@ -1,8 +1,12 @@
+// `minutes` = typical play time, median finish time from leaderboard_scores
+// (2026-11-09..12-09), rounded up to whole minutes. Leaderboard players skew
+// fast, so treat it as a floor.
 // `launched` = the game's puzzle #1 date (its EPOCH); drives the hub's
 // "Newest" sort. Same-day ties go to whichever is later in this list.
 export const games = [
   {
     id: 'sequence',
+    minutes: 1,
     launched: '2026-05-12',
     title: 'Sequence',
     description: 'Arrange six items in the correct order based on a daily prompt. Three attempts to get it right.',
@@ -12,6 +16,7 @@ export const games = [
   },
   {
     id: 'chain-link',
+    minutes: 1,
     launched: '2026-06-09',
     title: 'Chain Link',
     description: 'Draw a path through a 4×4 word grid where every step forms a compound word. One chain per day.',
@@ -21,6 +26,7 @@ export const games = [
   },
   {
     id: 'hunch',
+    minutes: 1,
     launched: '2026-06-22',
     title: 'Hunch',
     description: 'Five clues, one hidden answer. Follow your hunch: the earlier you guess right, the higher your score.',
@@ -30,6 +36,7 @@ export const games = [
   },
   {
     id: 'knot',
+    minutes: 1,
     launched: '2026-07-14',
     title: 'Knot',
     description: 'Find the word that follows three clues to form a compound word. New puzzle daily.',
@@ -39,6 +46,7 @@ export const games = [
   },
   {
     id: 'pathways',
+    minutes: 1,
     launched: '2026-07-27',
     title: 'Pathways',
     description: 'Connect matching colored pairs with a single line and fill every cell. New grid daily.',
@@ -48,6 +56,7 @@ export const games = [
   },
   {
     id: 'quill',
+    minutes: 2,
     launched: '2026-12-03',
     title: 'Quill',
     description: "A daily mini crossword with a twist: a few starred answers share the day's theme. 5x5 weekdays, 6x6 Saturdays.",
@@ -57,6 +66,7 @@ export const games = [
   },
   {
     id: 'realm',
+    minutes: 1,
     launched: '2026-08-21',
     title: 'Realm',
     description: 'Place one crown in every row, column, and colored region. No two may touch. New puzzle daily.',
@@ -66,6 +76,7 @@ export const games = [
   },
   {
     id: 'tandem',
+    minutes: 4,
     launched: '2026-09-15',
     title: 'Tandem',
     description: 'Click two words that pair up, in order, before the clock runs out. Every match buys more time. One attempt daily.',
@@ -75,6 +86,7 @@ export const games = [
   },
   {
     id: 'tumble',
+    minutes: 1,
     launched: '2026-12-03',
     title: 'Tumble',
     description: 'Drag letters around blocks and each other to line up the daily word in a single row, in as few moves as you can.',
@@ -84,6 +96,7 @@ export const games = [
   },
   {
     id: 'sway',
+    minutes: 1,
     launched: '2026-12-03',
     title: 'Sway',
     description: 'Hang letter weights on a mobile until every bar balances. Get it right and the hooks spell the hidden word.',
@@ -93,6 +106,7 @@ export const games = [
   },
   {
     id: 'taper',
+    minutes: 1,
     launched: '2026-12-08',
     title: 'Taper',
     description: 'Pluck one letter at a time, and every step must still be a word. Taper the daily word down as far as it goes.',
@@ -102,6 +116,7 @@ export const games = [
   },
   {
     id: 'splice',
+    minutes: 2,
     launched: '2026-12-08',
     title: 'Splice',
     description: 'Four hidden words are cut into pieces, with decoys mixed in. Splice the pieces back together without a miss.',
