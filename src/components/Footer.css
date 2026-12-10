@@ -40,3 +40,13 @@
   color: var(--color-text-muted);
   font-size: 0.75rem;
 }
+
+/* The shared bug form's light variant, recolored for dark mode. */
+@media (prefers-color-scheme: dark) {
+  .footer .nbug--light {
+    --nbug-text: rgba(255, 255, 255, 0.85);
+    --nbug-dim: rgba(255, 255, 255, 0.5);
+    --nbug-field: rgba(255, 255, 255, 0.06);
+    --nbug-border: rgba(255, 255, 255, 0.14);
+  }
+}

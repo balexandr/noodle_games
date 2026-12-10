@@ -10,6 +10,7 @@ import { useStreak } from '../hooks/useStreak'
 import TodayStatus from '../components/TodayStatus'
 import Countdown from '../components/Countdown'
 import AllDone from '../components/AllDone'
+import Seasonal from '../components/Seasonal'
 import { getTodayKey } from '../utils/dateKey'
 import { isNewGame, pickOfTheDay } from '../utils/daily'
 import { buildShareAllText } from '../utils/shareAll'
@@ -133,6 +134,7 @@ function Home() {
         <>
           {/* Hero */}
           <section className="hero">
+            <Seasonal />
             <div className="container">
               <div className="hero__content">
                 <h1 className="hero__title">

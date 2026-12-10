@@ -107,7 +107,7 @@
 }
 
 .profile-error {
-  color: #dc2626;
+  color: var(--color-error);
   font-size: 0.78rem;
   margin: 0.2rem 0 0;
 }

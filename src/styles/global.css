@@ -17,6 +17,15 @@
   --color-bg: #fefefe;
   --color-surface: #f9fafb;
   --color-border: #e5e7eb;
+  --color-header-bg: #fff;
+  --color-field-bg: #fff;
+  --color-done-bg: #e7f6ec;
+  --color-done-text: #1f8a4c;
+  --color-done-border: #bfe5cc;
+  --color-celebrate-bg: #fff4e6;
+  --color-celebrate-border: #ffd8a8;
+  --color-error: #dc2626;
+  color-scheme: light;
 
 
   --radius-sm: 0.5rem;
@@ -27,6 +36,31 @@
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
   --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Dark mode follows the phone/OS setting, matching the dark game sites. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary-text: #ff8a5c;
+    --color-primary-large: #ff7a45;
+    --color-text: #f4f4f5;
+    --color-text-muted: #a1a1aa;
+    --color-bg: #121212;
+    --color-surface: #1c1c1f;
+    --color-border: #2e2e33;
+    --color-header-bg: #121212;
+    --color-field-bg: #1c1c1f;
+    --color-done-bg: #13301f;
+    --color-done-text: #4ade80;
+    --color-done-border: #1f5134;
+    --color-celebrate-bg: #2a1a0e;
+    --color-celebrate-border: #5c3416;
+    --color-error: #f87171;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
 }
 
 /* === Reset & Base === */

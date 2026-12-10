@@ -108,7 +108,7 @@
   border-radius: 99px;
   background: var(--color-bg, #f4f4f5);
   color: var(--color-text-muted);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--color-border);
 }
 
 /* Done today (HUB_APP.md) */
@@ -121,15 +121,15 @@
   gap: 0.3rem;
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-full);
-  background: #e7f6ec;
-  color: #1f8a4c;
+  background: var(--color-done-bg);
+  color: var(--color-done-text);
   font-size: 0.78rem;
   font-weight: 700;
   animation: doneIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 .game-card--done {
-  border-color: #bfe5cc;
+  border-color: var(--color-done-border);
 }
 
 @keyframes doneIn {
@@ -146,4 +146,9 @@
 @media (prefers-reduced-motion: reduce) {
   .game-card__done { animation: none; }
   .game-card__link:active { transform: none; }
+}
+
+/* Splice's charcoal piece disappears on dark cards; lift it. */
+@media (prefers-color-scheme: dark) {
+  .game-card__icon path[fill="#263238"] { fill: #cfd8dc; }
 }
