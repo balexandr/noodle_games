@@ -11,6 +11,7 @@ import TodayStatus from '../components/TodayStatus'
 import Countdown from '../components/Countdown'
 import AllDone from '../components/AllDone'
 import Seasonal from '../components/Seasonal'
+import YesterdayAnswers from '../components/YesterdayAnswers'
 import { getTodayKey } from '../utils/dateKey'
 import { isNewGame, pickOfTheDay } from '../utils/daily'
 import { buildShareAllText } from '../utils/shareAll'
@@ -217,6 +218,7 @@ function Home() {
               />
             ))}
           </div>
+          <YesterdayAnswers games={games} />
         </div>
       </section>
 

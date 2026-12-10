@@ -1,11 +1,13 @@
 // `minutes` = typical play time, median finish time from leaderboard_scores
 // (2026-11-09..12-09), rounded up to whole minutes. Leaderboard players skew
 // fast, so treat it as a floor.
+// `answers` = the game publishes /answers.json for the hub's Yesterday section.
 // `launched` = the game's puzzle #1 date (its EPOCH); drives the hub's
 // "Newest" sort. Same-day ties go to whichever is later in this list.
 export const games = [
   {
     id: 'sequence',
+    answers: true,
     minutes: 1,
     launched: '2026-05-12',
     title: 'Sequence',
@@ -16,6 +18,7 @@ export const games = [
   },
   {
     id: 'chain-link',
+    answers: true,
     minutes: 1,
     launched: '2026-06-09',
     title: 'Chain Link',
@@ -26,6 +29,7 @@ export const games = [
   },
   {
     id: 'hunch',
+    answers: true,
     minutes: 1,
     launched: '2026-06-22',
     title: 'Hunch',
@@ -36,6 +40,7 @@ export const games = [
   },
   {
     id: 'knot',
+    answers: true,
     minutes: 1,
     launched: '2026-07-14',
     title: 'Knot',
@@ -56,6 +61,7 @@ export const games = [
   },
   {
     id: 'quill',
+    answers: true,
     minutes: 2,
     launched: '2026-12-03',
     title: 'Quill',
@@ -86,6 +92,7 @@ export const games = [
   },
   {
     id: 'tumble',
+    answers: true,
     minutes: 1,
     launched: '2026-12-03',
     title: 'Tumble',
@@ -96,6 +103,7 @@ export const games = [
   },
   {
     id: 'sway',
+    answers: true,
     minutes: 1,
     launched: '2026-12-03',
     title: 'Sway',
@@ -106,6 +114,7 @@ export const games = [
   },
   {
     id: 'taper',
+    answers: true,
     minutes: 1,
     launched: '2026-12-08',
     title: 'Taper',
@@ -116,6 +125,7 @@ export const games = [
   },
   {
     id: 'splice',
+    answers: true,
     minutes: 2,
     launched: '2026-12-08',
     title: 'Splice',
