@@ -57,7 +57,7 @@
   padding: 0.15rem 0.5rem;
   border-radius: var(--radius-full);
   background: var(--color-secondary);
-  color: var(--color-text);
+  color: #1a1a2e; /* always dark ink on the yellow pill, in both themes */
   font-family: var(--font-body);
   font-size: 0.68rem;
   font-weight: 800;
