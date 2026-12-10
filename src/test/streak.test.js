@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { computeStreak, recordSeenDays, readLocalLog, mergeDayGames, STREAK_GOAL, GOAL_FROM } from '../utils/streak'
+import { computeStreak, recordSeenDays, readLocalLog, mergeDayGames, STREAK_GOAL, GOAL_FROM, GRACE_FROM } from '../utils/streak'
 import { streakLine } from '../components/TodayStatus'
 
 const cookie = (id, value) => `noodle-share-${id}=${encodeURIComponent(JSON.stringify(value))}`
@@ -11,18 +11,43 @@ describe('computeStreak', () => {
   it('needs 3 different games for a day to count', () => {
     expect(STREAK_GOAL).toBe(3)
     const s = computeStreak({ '2026-12-10': three, '2026-12-11': three, '2026-12-12': three }, today)
-    expect(s).toEqual({ count: 3, playedToday: true, todayDone: 3, goal: 3 })
+    expect(s).toEqual({ count: 3, playedToday: true, todayDone: 3, goal: 3, graceUsedThisWeek: false })
     expect(computeStreak({ '2026-12-12': ['realm', 'taper'] }, today)).toMatchObject({ count: 0, playedToday: false, todayDone: 2 })
     expect(computeStreak({ '2026-12-12': ['realm', 'realm', 'realm'] }, today).count).toBe(0) // distinct games only
   })
 
   it('stays alive from yesterday while today is short of the goal', () => {
     expect(computeStreak({ '2026-12-10': three, '2026-12-11': three, '2026-12-12': ['realm'] }, today))
-      .toEqual({ count: 2, playedToday: false, todayDone: 1, goal: 3 })
+      .toEqual({ count: 2, playedToday: false, todayDone: 1, goal: 3, graceUsedThisWeek: false })
   })
 
-  it('breaks on a day short of the goal', () => {
-    expect(computeStreak({ '2026-12-09': three, '2026-12-10': ['realm', 'taper'], '2026-12-11': three }, today).count).toBe(1)
+  it('forgives one short day per week with a grace day, which adds nothing', () => {
+    const s = computeStreak({ '2026-12-09': three, '2026-12-10': ['realm', 'taper'], '2026-12-11': three }, today)
+    expect(s.count).toBe(2)
+    expect(s.graceUsedThisWeek).toBe(true)
+  })
+
+  it('still breaks on two missed days in a row', () => {
+    expect(computeStreak({ '2026-12-08': three, '2026-12-11': three }, today).count).toBe(1)
+  })
+
+  it('allows only one grace day per Monday-Sunday week', () => {
+    // 2026-12-14 is a Monday. Misses on Tue 15 and Thu 17: only one is forgiven.
+    const log = { '2026-12-14': three, '2026-12-16': three, '2026-12-18': three }
+    expect(computeStreak(log, '2026-12-18').count).toBe(2)
+    // Misses in different weeks (Sun 13, Tue 15) are both forgiven.
+    const log2 = { '2026-12-12': three, '2026-12-14': three, '2026-12-16': three }
+    expect(computeStreak(log2, '2026-12-16').count).toBe(3)
+  })
+
+  it('keeps a streak alive when yesterday was missed and today is in progress', () => {
+    const s = computeStreak({ '2026-12-10': three, '2026-12-12': ['realm'] }, '2026-12-12')
+    expect(s).toMatchObject({ count: 1, playedToday: false, graceUsedThisWeek: true })
+  })
+
+  it('never forgives days before the grace rule started', () => {
+    expect(GRACE_FROM).toBe('2026-12-07')
+    expect(computeStreak({ '2026-12-04': three, '2026-12-06': three }, '2026-12-06').count).toBe(1)
   })
 
   it('counts days before the goal started with a single game', () => {
@@ -70,6 +95,11 @@ describe('mergeDayGames', () => {
 })
 
 describe('streakLine', () => {
+  it('mentions a grace day that saved the streak', () => {
+    expect(streakLine({ count: 4, playedToday: true, todayDone: 3, goal: 3, graceUsedThisWeek: true }))
+      .toBe("4-day streak (saved by this week's grace day)")
+  })
+
   it('says what today still needs', () => {
     expect(streakLine({ count: 4, playedToday: true, todayDone: 3, goal: 3 })).toBe('4-day streak')
     expect(streakLine({ count: 4, playedToday: false, todayDone: 1, goal: 3 })).toBe('4-day streak, finish 2 more games today to keep it')

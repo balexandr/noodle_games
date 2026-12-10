@@ -8,6 +8,10 @@ import { readShareEntries } from './completedToday'
 // count with one: shipping the goal never breaks an existing streak.
 export const STREAK_GOAL = 3
 export const GOAL_FROM = '2026-12-08'
+// Grace day (ENGAGEMENT_PLAN.md #1): one missed day per Monday-Sunday week
+// is forgiven instead of ending the streak. It never adds to the count, and
+// two missed days in a row still end it. Applies to days from GRACE_FROM.
+export const GRACE_FROM = '2026-12-07'
 
 // v1 log: a plain list of dates with at least one finished game.
 const LEGACY_KEY = 'noodle-days-played'
@@ -22,9 +26,16 @@ function shiftDay(dateKey, days) {
   return d.toISOString().slice(0, 10)
 }
 
+// Monday of the week a date falls in (weeks run Monday to Sunday).
+function weekOf(dateKey) {
+  const dow = new Date(`${dateKey}T12:00:00Z`).getUTCDay() // 0 = Sunday
+  return shiftDay(dateKey, -((dow + 6) % 7))
+}
+
 // dayGames: { date: iterable of game ids }. Returns how many games are done
-// today, whether today already counts, and the run of counting days ending
-// today (or yesterday, while today is still in progress).
+// today, whether today already counts, the run of counting days ending today
+// (or yesterday, while today is still in progress), and whether a grace day
+// was spent in the current week.
 export function computeStreak(dayGames, todayKey, goal = STREAK_GOAL) {
   const sizes = {}
   for (const [date, ids] of Object.entries(dayGames)) sizes[date] = new Set(ids).size
@@ -33,11 +44,21 @@ export function computeStreak(dayGames, todayKey, goal = STREAK_GOAL) {
   const playedToday = counts(todayKey)
   let day = playedToday ? todayKey : shiftDay(todayKey, -1)
   let count = 0
-  while (counts(day)) {
-    count += 1
+  const graceWeeks = new Set()
+  for (;;) {
+    if (counts(day)) {
+      count += 1
+    } else {
+      // Forgive this miss only if its week has no grace day yet and the
+      // day before it counts (so a gap never bridges into nothing).
+      const before = shiftDay(day, -1)
+      const week = weekOf(day)
+      if (day < GRACE_FROM || graceWeeks.has(week) || !counts(before)) break
+      graceWeeks.add(week)
+    }
     day = shiftDay(day, -1)
   }
-  return { count, playedToday, todayDone, goal }
+  return { count, playedToday, todayDone, goal, graceUsedThisWeek: graceWeeks.has(weekOf(todayKey)) }
 }
 
 function readJson(key, fallback) {

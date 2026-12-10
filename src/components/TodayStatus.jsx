@@ -15,11 +15,12 @@ function FlameIcon() {
 
 // "5-day streak" once today counts; otherwise how many more games today
 // keeps (or starts) it.
-export function streakLine({ count, playedToday, todayDone, goal }) {
+export function streakLine({ count, playedToday, todayDone, goal, graceUsedThisWeek }) {
   const left = Math.max(0, goal - todayDone)
   const more = `${left} more game${left === 1 ? '' : 's'}`
-  if (playedToday) return `${count}-day streak`
-  if (count > 0) return `${count}-day streak, finish ${more} today to keep it`
+  const saved = graceUsedThisWeek && count > 0 ? ' (saved by this week\'s grace day)' : ''
+  if (playedToday) return `${count}-day streak${saved}`
+  if (count > 0) return `${count}-day streak${saved}, finish ${more} today to keep it`
   return `${todayDone} of ${goal} games toward a streak`
 }
 
