@@ -4,9 +4,12 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import './styles/global.css'
 import { isInstalled } from './utils/installed'
+import { seasonFor } from './components/Seasonal'
 
 // CSS hook for installed-only styles (see HUB_APP.md).
 document.documentElement.classList.toggle('installed', isInstalled())
+// December: snow caps on cards (see Seasonal.css).
+document.documentElement.classList.toggle('season-snow', seasonFor() === 'snow')
 
 const basename = import.meta.env.BASE_URL
 

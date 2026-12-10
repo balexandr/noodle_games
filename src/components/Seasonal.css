@@ -28,3 +28,38 @@
 @media (prefers-reduced-motion: reduce) {
   .seasonal-snow { display: none; }
 }
+
+/* Snow resting on top of cards and panels (December only).
+   html.season-snow is set in main.jsx from seasonFor(). */
+.season-snow {
+  --snow: #ffffff;
+  --snow-shadow: rgba(15, 23, 42, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  .season-snow { --snow: #e8edf3; --snow-shadow: rgba(0, 0, 0, 0.45); }
+}
+
+.season-snow :is(.daily__card, .yesterday, .feature, .all-done) {
+  position: relative;
+}
+
+.season-snow :is(.game-card, .daily__card, .yesterday, .feature, .all-done)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* Taller than the snow so the card's corner radius isn't scaled down. */
+  height: 28px;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  background:
+    radial-gradient(circle at 50% 0, var(--snow) 8px, transparent 8.5px) 6px 7px / 46px 14px repeat-x,
+    radial-gradient(circle at 50% 0, var(--snow) 5px, transparent 5.5px) 27px 7px / 30px 10px repeat-x,
+    radial-gradient(circle at 50% 0, var(--snow) 3px, transparent 3.5px) 13px 7px / 19px 8px repeat-x,
+    linear-gradient(var(--snow), var(--snow)) 0 0 / 100% 8px no-repeat;
+  filter: drop-shadow(0 1px 1.5px var(--snow-shadow));
+  pointer-events: none;
+  z-index: 1;
+}
