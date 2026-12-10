@@ -9,6 +9,7 @@ import { useCompletedToday } from '../hooks/useCompletedToday'
 import { useStreak } from '../hooks/useStreak'
 import TodayStatus from '../components/TodayStatus'
 import Countdown from '../components/Countdown'
+import AllDone from '../components/AllDone'
 import { getTodayKey } from '../utils/dateKey'
 import { isNewGame, pickOfTheDay } from '../utils/daily'
 import { buildShareAllText } from '../utils/shareAll'
@@ -104,6 +105,12 @@ function Home() {
   const [sortBy, setSortBy] = useState('newest')
   const todayKey = getTodayKey()
   const todaysGame = pickOfTheDay(activeGames, todayKey, done)
+  const allDone = activeGames.length > 0 && activeGames.every((g) => done.has(g.id))
+  const notDone = activeGames.filter((g) => !done.has(g.id))
+  const surprise = () => {
+    const g = notDone[Math.floor(Math.random() * notDone.length)]
+    if (g) window.open(g.url, '_blank', 'noopener,noreferrer')
+  }
 
   const sortedGames = useMemo(
     () => (sortBy === 'rated' ? sortByRating(games, stats) : newestGames),
@@ -119,6 +126,7 @@ function Home() {
             <h1 className="today__title">Today&apos;s puzzles</h1>
             <Countdown className="today__countdown" />
             {status(true)}
+            {allDone && <AllDone total={activeGames.length} dateKey={todayKey} />}
           </div>
         </section>
       ) : (
@@ -169,6 +177,8 @@ function Home() {
             <h2 className="section-title">All Games</h2>
             <p className="section-subtitle">Pick a game, any game.</p>
             {!installed && (doneCount > 0 || streak.count > 0) && status(doneCount > 0)}
+            {!installed && allDone && <AllDone total={activeGames.length} dateKey={todayKey} />}
+            <div className="games__controls">
             <div className="sort-toggle" role="group" aria-label="Sort games">
               <button
                 type="button"
@@ -184,6 +194,12 @@ function Home() {
               >
                 Top Rated
               </button>
+            </div>
+            {notDone.length > 0 && (
+              <button type="button" className="surprise-btn" onClick={surprise}>
+                Surprise me
+              </button>
+            )}
             </div>
           </div>
           <div className="games__grid">
