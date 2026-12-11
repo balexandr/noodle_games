@@ -8,7 +8,7 @@ const GAME_DOMAINS = games
   .map((g) => new URL(g.url).hostname);
 
 export default function Privacy() {
-  const updated = 'December 5, 2026';
+  const updated = 'December 11, 2026';
 
   return (
     <div className="privacy">
@@ -32,7 +32,9 @@ export default function Privacy() {
           You can play every game without an account. Playing anonymously,
           your progress and stats stay in your own browser. A few optional
           features send a small amount of data to our database: posting
-          initials to a daily leaderboard, rating a game, and signing in.
+          initials to a daily leaderboard, rating a game, and signing in. Each
+          site also logs a once-a-day visit (IP address and browser type) so
+          we can count players.
           Signing in is the only time an email address is involved. There
           are no ads and no third-party analytics.
         </p>
@@ -93,6 +95,13 @@ export default function Privacy() {
             and score text). Your display name, avatar, and all-time scores
             are shown publicly on the all-time boards. Your email is never
             shown or shared.
+          </li>
+          <li>
+            <strong>Visit count:</strong> once a day, each site records your
+            IP address, the country it comes from, your browser type, which
+            site you opened, and your account if you're signed in. It's only
+            used to count how many people play, is never shared, and is
+            deleted after 90 days.
           </li>
           <li>
             <strong>Sign-in cookie:</strong> while you're signed in, a cookie

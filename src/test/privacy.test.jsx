@@ -28,6 +28,6 @@ describe('Privacy page', () => {
 
   it('shows the current last-updated date', () => {
     renderPrivacy()
-    expect(screen.getByText('Last updated: December 5, 2026')).toBeTruthy()
+    expect(screen.getByText('Last updated: December 11, 2026')).toBeTruthy()
   })
 })

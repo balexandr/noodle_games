@@ -27,6 +27,12 @@ export default function Profile() {
   const [nameError, setNameError] = useState(null);
 
   const [avatarSaving, setAvatarSaving] = useState(null); // which id is in flight
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    supabase.rpc('is_admin').then(({ data }) => setIsAdmin(data === true), () => {});
+  }, [user]);
 
   const loadProfile = useCallback(async (userId) => {
     const { data } = await supabase
@@ -188,6 +194,7 @@ export default function Profile() {
           );
         })()}
 
+        {isAdmin && <Link to="/admin" className="profile-back">Admin</Link>}
         <Link to="/" className="profile-back">← Back to NoodleGames</Link>
       </div>
     </div>

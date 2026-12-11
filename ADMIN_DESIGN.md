@@ -1,0 +1,200 @@
+# Admin panel (design, 2026-12-11)
+
+Owner-only page at `noodlegames.co/admin` to see who signed up and how many
+distinct visitors (IP addresses) the sites get.
+
+## Rules
+
+- The owner's email is **never in the repo**. Access is decided in the
+  database: `admin_emails` holds allowed emails, `is_admin()` checks the
+  signed-in user's email against it. The table has RLS on, no policies, no
+  grants, so the browser can't read it.
+- Everything the page shows comes from one `security definer` RPC,
+  `admin_overview()`, which raises `not allowed` for anyone else. Non-admins
+  and signed-out visitors see a plain "Not found" page.
+- `/admin` is not linked anywhere public. The Profile page shows an "Admin"
+  link only when `is_admin()` returns true. The page sets `noindex`.
+
+## Visit log
+
+- Every site (hub + 12 games) calls `log_visit(p_site)` once per day per
+  browser (localStorage key `noodle-visit` = today's date in America/New_York),
+  only on `*.noodlegames.co` (never from localhost).
+- The function reads the client IP from the PostgREST request headers
+  (`cf-connecting-ip`, else `x-real-ip`, else the first `x-forwarded-for`
+  entry), plus `cf-ipcountry` and `user-agent`. The browser never sends its
+  own IP, so it can't be spoofed through the API body.
+- One row per (ip, day, site). Repeat calls are no-ops. `p_site` must be in an
+  allow-list, so the table can't be stuffed with junk site names.
+- Signed-in visitors also get `user_id` stored, so an IP can show "signed in as".
+- Rows older than 90 days are deleted inside `log_visit` (no cron needed).
+- The privacy policy states this.
+
+## What the page shows
+
+- Tiles: total accounts, new accounts (7 days), visitors today (unique IPs),
+  new visitors (7 days, IPs never seen before).
+- Last 30 days: per day unique IPs, new IPs, signups (simple bars).
+- Accounts table: display name, email, provider, joined, last sign-in, games
+  played (from `game_history`).
+- Visitors table: IP, country, first seen, last seen, days seen, sites,
+  signed-in name, device (short user agent). The current request's IP is
+  marked "you".
+
+## SQL (run once in the Supabase SQL editor)
+
+Replace `YOUR_EMAIL_HERE` before running. Do not commit the real email.
+
+```sql
+-- 1. Who is an admin
+create table if not exists admin_emails (email text primary key);
+alter table admin_emails enable row level security;
+revoke all on admin_emails from anon, authenticated;
+insert into admin_emails (email) values (lower('YOUR_EMAIL_HERE'))
+  on conflict do nothing;
+
+create or replace function is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from admin_emails
+    where email = lower(coalesce(auth.jwt() ->> 'email', ''))
+  );
+$$;
+revoke all on function is_admin() from public;
+grant execute on function is_admin() to anon, authenticated;
+
+-- 2. Visit log
+create table if not exists site_visits (
+  ip text not null,
+  day date not null,
+  site text not null,
+  country text,
+  user_agent text,
+  user_id uuid,
+  created_at timestamptz not null default now(),
+  primary key (ip, day, site)
+);
+create index if not exists site_visits_day on site_visits (day);
+alter table site_visits enable row level security;
+revoke all on site_visits from anon, authenticated;
+
+create or replace function request_ip()
+returns text
+language sql
+stable
+as $$
+  select nullif(trim(coalesce(
+    current_setting('request.headers', true)::json ->> 'cf-connecting-ip',
+    current_setting('request.headers', true)::json ->> 'x-real-ip',
+    split_part(current_setting('request.headers', true)::json ->> 'x-forwarded-for', ',', 1)
+  )), '');
+$$;
+
+create or replace function log_visit(p_site text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_ip text := request_ip();
+  v_headers json := current_setting('request.headers', true)::json;
+  v_day date := (now() at time zone 'America/New_York')::date;
+begin
+  if v_ip is null or p_site not in (
+    'hub','sequence','chainlink','hunch','knot','quill','tumble',
+    'sway','taper','splice','pathways','realm','tandem'
+  ) then
+    return;
+  end if;
+
+  insert into site_visits (ip, day, site, country, user_agent, user_id)
+  values (v_ip, v_day, p_site, v_headers ->> 'cf-ipcountry',
+          left(v_headers ->> 'user-agent', 300), auth.uid())
+  on conflict (ip, day, site) do update
+    set user_id = coalesce(site_visits.user_id, excluded.user_id);
+
+  delete from site_visits where day < v_day - 90;
+end;
+$$;
+revoke all on function log_visit(text) from public;
+grant execute on function log_visit(text) to anon, authenticated;
+
+-- 3. Everything the admin page shows
+create or replace function admin_overview()
+returns json
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_today date := (now() at time zone 'America/New_York')::date;
+  v_result json;
+begin
+  if not is_admin() then
+    raise exception 'not allowed';
+  end if;
+
+  with firsts as (
+    select ip, min(day) as first_day from site_visits group by ip
+  ),
+  days as (
+    select d::date as day from generate_series(v_today - 29, v_today, interval '1 day') d
+  )
+  select json_build_object(
+    'me', request_ip(),
+    'today', v_today,
+    'users', (
+      select coalesce(json_agg(u order by u.created_at desc), '[]'::json) from (
+        select au.id, au.email, au.created_at, au.last_sign_in_at,
+               au.raw_app_meta_data ->> 'provider' as provider,
+               pp.display_name,
+               (select count(*) from game_history gh where gh.user_id = au.id) as games_played
+        from auth.users au
+        left join player_profiles pp on pp.user_id = au.id
+      ) u
+    ),
+    'daily', (
+      select json_agg(x order by x.day) from (
+        select days.day,
+          (select count(distinct ip) from site_visits sv where sv.day = days.day) as visitors,
+          (select count(*) from firsts f where f.first_day = days.day) as new_visitors,
+          (select count(*) from auth.users au
+             where (au.created_at at time zone 'America/New_York')::date = days.day) as signups
+        from days
+      ) x
+    ),
+    'visitors', (
+      select coalesce(json_agg(v order by v.last_seen desc), '[]'::json) from (
+        select g.*, pp.display_name
+        from (
+          select sv.ip,
+                 max(sv.country) as country,
+                 min(sv.created_at) as first_seen,
+                 max(sv.created_at) as last_seen,
+                 count(distinct sv.day) as days,
+                 array_agg(distinct sv.site) as sites,
+                 (array_agg(sv.user_agent order by sv.created_at desc))[1] as user_agent,
+                 (array_agg(sv.user_id) filter (where sv.user_id is not null))[1] as user_id
+          from site_visits sv
+          group by sv.ip
+          order by max(sv.created_at) desc
+          limit 500
+        ) g
+        left join player_profiles pp on pp.user_id = g.user_id
+      ) v
+    )
+  ) into v_result;
+
+  return v_result;
+end;
+$$;
+revoke all on function admin_overview() from public;
+grant execute on function admin_overview() to authenticated;
+```

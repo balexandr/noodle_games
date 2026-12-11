@@ -1,0 +1,186 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { supabase } from '../lib/supabase'
+import { useAuthUser } from '../hooks/useAuthUser'
+import { addDays } from '../utils/dateKey'
+import './Admin.css'
+
+// Owner-only. Access is decided in the database (admin_emails + is_admin),
+// never in this file. See ADMIN_DESIGN.md.
+
+const dt = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York',
+})
+const dayFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+
+function when(ts) {
+  return ts ? dt.format(new Date(ts)) : 'never'
+}
+
+export function shortAgent(ua = '') {
+  if (!ua) return ''
+  const os = /iPhone|iPad/.test(ua) ? 'iOS'
+    : /Android/.test(ua) ? 'Android'
+    : /Mac OS X/.test(ua) ? 'Mac'
+    : /Windows/.test(ua) ? 'Windows'
+    : /Linux/.test(ua) ? 'Linux' : 'Other'
+  const browser = /Edg\//.test(ua) ? 'Edge'
+    : /CriOS|Chrome\//.test(ua) ? 'Chrome'
+    : /FxiOS|Firefox\//.test(ua) ? 'Firefox'
+    : /Safari\//.test(ua) ? 'Safari' : ''
+  return browser ? `${browser} · ${os}` : os
+}
+
+export function summarize(data) {
+  const today = data.today
+  const weekAgo = addDays(today, -6)
+  const daily = data.daily || []
+  const inWeek = (d) => d.day >= weekAgo
+  return {
+    accounts: data.users.length,
+    newAccounts: daily.filter(inWeek).reduce((n, d) => n + d.signups, 0),
+    visitorsToday: daily.find((d) => d.day === today)?.visitors ?? 0,
+    newVisitors: daily.filter(inWeek).reduce((n, d) => n + d.new_visitors, 0),
+  }
+}
+
+function Tile({ label, value }) {
+  return (
+    <div className="admin-tile">
+      <div className="admin-tile__value">{value}</div>
+      <div className="admin-tile__label">{label}</div>
+    </div>
+  )
+}
+
+function DailyBars({ daily }) {
+  const max = Math.max(1, ...daily.map((d) => d.visitors))
+  return (
+    <div className="admin-bars" role="img" aria-label="Visitors per day, last 30 days">
+      {daily.map((d) => (
+        <div
+          key={d.day}
+          className="admin-bars__col"
+          title={`${dayFmt.format(new Date(`${d.day}T12:00:00Z`))}: ${d.visitors} visitors, ${d.new_visitors} new, ${d.signups} signups`}
+        >
+          <div className="admin-bars__bar" style={{ height: `${(d.visitors / max) * 100}%` }}>
+            <div className="admin-bars__new" style={{ height: d.visitors ? `${(d.new_visitors / d.visitors) * 100}%` : 0 }} />
+          </div>
+          {d.signups > 0 && <span className="admin-bars__signup">{d.signups}</span>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export default function Admin() {
+  const user = useAuthUser()
+  const [data, setData] = useState(null)
+  const [denied, setDenied] = useState(false)
+
+  useEffect(() => {
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex'
+    document.head.appendChild(meta)
+    return () => meta.remove()
+  }, [])
+
+  useEffect(() => {
+    if (!user) return
+    supabase.rpc('admin_overview').then(({ data: d, error }) => {
+      if (error || !d) setDenied(true)
+      else setData(d)
+    })
+  }, [user])
+
+  if (user === undefined || (user && !data && !denied)) {
+    return <div className="admin"><p className="admin-muted">Loading...</p></div>
+  }
+
+  if (!user || denied) {
+    return (
+      <div className="admin admin--center">
+        <h1>Not found</h1>
+        <Link to="/">← Back to NoodleGames</Link>
+      </div>
+    )
+  }
+
+  const s = summarize(data)
+
+  return (
+    <div className="admin">
+      <h1>Admin</h1>
+
+      <div className="admin-tiles">
+        <Tile label="Accounts" value={s.accounts} />
+        <Tile label="New accounts (7d)" value={s.newAccounts} />
+        <Tile label="Visitors today" value={s.visitorsToday} />
+        <Tile label="New visitors (7d)" value={s.newVisitors} />
+      </div>
+
+      <section className="admin-section">
+        <h2>Last 30 days</h2>
+        <DailyBars daily={data.daily} />
+        <p className="admin-muted admin-legend">
+          <span className="admin-key admin-key--all" /> unique IPs
+          <span className="admin-key admin-key--new" /> first-time IPs
+          <span className="admin-bars__signup admin-bars__signup--legend">1</span> signups
+        </p>
+      </section>
+
+      <section className="admin-section">
+        <h2>Accounts ({data.users.length})</h2>
+        <div className="admin-scroll">
+          <table className="admin-table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Via</th><th>Joined</th><th>Last sign-in</th><th>Games</th></tr>
+            </thead>
+            <tbody>
+              {data.users.map((u) => (
+                <tr key={u.id}>
+                  <td>{u.display_name || <span className="admin-muted">no name</span>}</td>
+                  <td>{u.email}</td>
+                  <td>{u.provider}</td>
+                  <td>{when(u.created_at)}</td>
+                  <td>{when(u.last_sign_in_at)}</td>
+                  <td className="admin-num">{u.games_played}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="admin-section">
+        <h2>Visitors ({data.visitors.length}, last 90 days)</h2>
+        <div className="admin-scroll">
+          <table className="admin-table">
+            <thead>
+              <tr><th>IP</th><th>Where</th><th>First seen</th><th>Last seen</th><th>Days</th><th>Sites</th><th>Account</th><th>Device</th></tr>
+            </thead>
+            <tbody>
+              {data.visitors.map((v) => (
+                <tr key={v.ip}>
+                  <td className="admin-ip">
+                    {v.ip}
+                    {v.ip === data.me && <span className="admin-you">you</span>}
+                  </td>
+                  <td>{v.country || ''}</td>
+                  <td>{when(v.first_seen)}</td>
+                  <td>{when(v.last_seen)}</td>
+                  <td className="admin-num">{v.days}</td>
+                  <td className="admin-sites">{(v.sites || []).join(', ')}</td>
+                  <td>{v.display_name || ''}</td>
+                  <td>{shortAgent(v.user_agent)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {data.visitors.length === 0 && <p className="admin-muted">No visits logged yet.</p>}
+      </section>
+    </div>
+  )
+}

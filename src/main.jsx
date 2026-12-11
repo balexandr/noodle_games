@@ -5,11 +5,14 @@ import App from './App'
 import './styles/global.css'
 import { isInstalled } from './utils/installed'
 import { seasonFor } from './components/Seasonal'
+import { logVisit } from './lib/visit'
 
 // CSS hook for installed-only styles (see HUB_APP.md).
 document.documentElement.classList.toggle('installed', isInstalled())
 // December: snow caps on cards (see Seasonal.css).
 document.documentElement.classList.toggle('season-snow', seasonFor() === 'snow')
+
+logVisit('hub')
 
 const basename = import.meta.env.BASE_URL
 
