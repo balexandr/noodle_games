@@ -6,6 +6,7 @@ import { sortByNewest, sortByRating } from '../utils/sortGames'
 import { useGameRatings } from '../hooks/useGameRatings'
 import { useLeaderboardLeaders } from '../hooks/useLeaderboardLeaders'
 import { useCompletedToday } from '../hooks/useCompletedToday'
+import { withServerDone } from '../utils/completedToday'
 import { useStreak } from '../hooks/useStreak'
 import TodayStatus from '../components/TodayStatus'
 import Countdown from '../components/Countdown'
@@ -92,9 +93,13 @@ function Home() {
 
   const { stats, submitRating } = useGameRatings()
   const { leaders } = useLeaderboardLeaders(activeGameIds)
-  const done = useCompletedToday(activeGameIds)
+  const cookieDone = useCompletedToday(activeGameIds)
+  const streak = useStreak(activeGameIds, [...cookieDone].sort().join(','))
+  const done = useMemo(
+    () => withServerDone(cookieDone, streak.serverToday, activeGameIds),
+    [cookieDone, streak.serverToday],
+  )
   const doneCount = done.size
-  const streak = useStreak(activeGameIds, [...done].sort().join(','))
   const status = (showProgress) => (
     <TodayStatus
       doneCount={doneCount}

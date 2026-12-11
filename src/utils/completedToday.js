@@ -28,6 +28,14 @@ export function readShareEntries(gameIds, cookieString = document.cookie) {
   return entries
 }
 
+// Adds games the signed-in account finished today (game_history) to the
+// cookie set. The installed iPhone app has its own cookie jar, so after a
+// reinstall the cookies are gone but the account still knows.
+export function withServerDone(cookieDone, serverToday = [], gameIds = []) {
+  const extra = serverToday.filter((id) => gameIds.includes(id) && !cookieDone.has(id))
+  return extra.length ? new Set([...cookieDone, ...extra]) : cookieDone
+}
+
 // Returns the set of hub game ids finished today.
 export function readCompletedToday(gameIds, cookieString = document.cookie, dateKey = getTodayKey()) {
   const entries = readShareEntries(gameIds, cookieString)

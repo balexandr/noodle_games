@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { readCompletedToday } from '../utils/completedToday'
+import { readCompletedToday, withServerDone } from '../utils/completedToday'
 
 const cookie = (id, value) => `noodle-share-${id}=${encodeURIComponent(JSON.stringify(value))}`
 
@@ -22,5 +22,20 @@ describe('readCompletedToday', () => {
   it('treats empty text or a malformed cookie as not done', () => {
     const jar = [cookie('realm', { date: today, text: '' }), 'noodle-share-sway=%7Bbroken'].join('; ')
     expect(readCompletedToday(['realm', 'sway'], jar, today).size).toBe(0)
+  })
+})
+
+describe('withServerDone', () => {
+  const ids = ['sequence', 'chain-link', 'hunch']
+
+  it('adds games the account finished today', () => {
+    const out = withServerDone(new Set(['hunch']), ['sequence', 'chain-link'], ids)
+    expect([...out].sort()).toEqual(['chain-link', 'hunch', 'sequence'])
+  })
+
+  it('ignores retired or unknown games and keeps the same set when nothing is new', () => {
+    const cookie = new Set(['hunch'])
+    expect(withServerDone(cookie, ['mirror', 'hunch'], ids)).toBe(cookie)
+    expect(withServerDone(cookie, undefined, ids)).toBe(cookie)
   })
 })

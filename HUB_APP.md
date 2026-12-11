@@ -64,3 +64,7 @@ like the app's home, not a marketing site.
   games today.
 - The installed iPhone app has its own storage, so its local log is separate
   from Safari's; signed-in players get the server count everywhere.
+- Done today (2026-12-11): signed in, the checks and "N of 12 done" also
+  include today's `game_history` rows, so deleting and re-adding the
+  home-screen app (which wipes its cookies) doesn't reset them. Share All
+  still needs the cookies, so it only lists games this app saw.

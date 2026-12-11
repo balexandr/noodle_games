@@ -36,5 +36,6 @@ export function useStreak(gameIds, refreshKey) {
     return () => { live = false }
   }, [user, refreshKey])
 
-  return computeStreak(mergeDayGames(localDays, serverDays), getTodayKey())
+  const today = getTodayKey()
+  return { ...computeStreak(mergeDayGames(localDays, serverDays), today), serverToday: serverDays[today] || [] }
 }
