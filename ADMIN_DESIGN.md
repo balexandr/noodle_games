@@ -41,6 +41,22 @@ distinct visitors (IP addresses) the sites get.
   signed-in name, device (short user agent). The current request's IP is
   marked "you".
 
+## Where visitors came from (2026-12-14)
+
+Each visit also sends `p_ref`: the host of `document.referrer` (no path, no
+`www.`), or null for direct visits and same-site links. Most app links,
+including iMessage, send no referrer, so "direct" is mostly texted links.
+Only the first referrer per (ip, day, site) is kept. The admin page shows a
+"Came from" table (unique IPs per source, 30 days) and a column per visitor.
+
+To add this to an existing setup, run:
+
+```sql
+alter table site_visits add column if not exists referrer text;
+```
+
+then re-run the `log_visit` and `admin_overview` parts of the SQL below.
+
 ## SQL (run once in the Supabase SQL editor)
 
 Replace `YOUR_EMAIL_HERE` before running. Do not commit the real email.
@@ -76,6 +92,7 @@ create table if not exists site_visits (
   country text,
   user_agent text,
   user_id uuid,
+  referrer text,
   created_at timestamptz not null default now(),
   primary key (ip, day, site)
 );
@@ -95,7 +112,8 @@ as $$
   )), '');
 $$;
 
-create or replace function log_visit(p_site text)
+drop function if exists log_visit(text);
+create or replace function log_visit(p_site text, p_ref text default null)
 returns void
 language plpgsql
 security definer
@@ -113,17 +131,19 @@ begin
     return;
   end if;
 
-  insert into site_visits (ip, day, site, country, user_agent, user_id)
+  insert into site_visits (ip, day, site, country, user_agent, user_id, referrer)
   values (v_ip, v_day, p_site, v_headers ->> 'cf-ipcountry',
-          left(v_headers ->> 'user-agent', 300), auth.uid())
+          left(v_headers ->> 'user-agent', 300), auth.uid(),
+          nullif(left(lower(trim(p_ref)), 100), ''))
   on conflict (ip, day, site) do update
-    set user_id = coalesce(site_visits.user_id, excluded.user_id);
+    set user_id = coalesce(site_visits.user_id, excluded.user_id),
+        referrer = coalesce(site_visits.referrer, excluded.referrer);
 
   delete from site_visits where day < v_day - 90;
 end;
 $$;
-revoke all on function log_visit(text) from public;
-grant execute on function log_visit(text) to anon, authenticated;
+revoke all on function log_visit(text, text) from public;
+grant execute on function log_visit(text, text) to anon, authenticated;
 
 -- 3. Everything the admin page shows
 create or replace function admin_overview()
@@ -170,6 +190,14 @@ begin
         from days
       ) x
     ),
+    'sources', (
+      select coalesce(json_agg(r order by r.visitors desc), '[]'::json) from (
+        select coalesce(referrer, 'direct') as source, count(distinct ip) as visitors
+        from site_visits
+        where day >= v_today - 29
+        group by 1
+      ) r
+    ),
     'visitors', (
       select coalesce(json_agg(v order by v.last_seen desc), '[]'::json) from (
         select g.*, pp.display_name
@@ -181,7 +209,8 @@ begin
                  count(distinct sv.day) as days,
                  array_agg(distinct sv.site) as sites,
                  (array_agg(sv.user_agent order by sv.created_at desc))[1] as user_agent,
-                 (array_agg(sv.user_id) filter (where sv.user_id is not null))[1] as user_id
+                 (array_agg(sv.user_id) filter (where sv.user_id is not null))[1] as user_id,
+                 (array_agg(sv.referrer order by sv.created_at) filter (where sv.referrer is not null))[1] as referrer
           from site_visits sv
           group by sv.ip
           order by max(sv.created_at) desc

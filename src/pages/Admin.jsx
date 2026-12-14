@@ -131,6 +131,27 @@ export default function Admin() {
       </section>
 
       <section className="admin-section">
+        <h2>Came from (30 days)</h2>
+        {(data.sources || []).length === 0 ? (
+          <p className="admin-muted">No visits logged yet.</p>
+        ) : (
+          <div className="admin-scroll admin-scroll--narrow">
+            <table className="admin-table">
+              <thead><tr><th>Source</th><th className="admin-num">Visitors</th></tr></thead>
+              <tbody>
+                {data.sources.map((r) => (
+                  <tr key={r.source}>
+                    <td>{r.source === 'direct' ? <>direct <span className="admin-muted">(texts, bookmarks, typed)</span></> : r.source}</td>
+                    <td className="admin-num">{r.visitors}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section className="admin-section">
         <h2>Accounts ({data.users.length})</h2>
         <div className="admin-scroll">
           <table className="admin-table">
@@ -158,7 +179,7 @@ export default function Admin() {
         <div className="admin-scroll">
           <table className="admin-table">
             <thead>
-              <tr><th>IP</th><th>Where</th><th>First seen</th><th>Last seen</th><th>Days</th><th>Sites</th><th>Account</th><th>Device</th></tr>
+              <tr><th>IP</th><th>Where</th><th>First seen</th><th>Last seen</th><th>Days</th><th>Sites</th><th>Came from</th><th>Account</th><th>Device</th></tr>
             </thead>
             <tbody>
               {data.visitors.map((v) => (
@@ -172,6 +193,7 @@ export default function Admin() {
                   <td>{when(v.last_seen)}</td>
                   <td className="admin-num">{v.days}</td>
                   <td className="admin-sites">{(v.sites || []).join(', ')}</td>
+                  <td>{v.referrer || <span className="admin-muted">direct</span>}</td>
                   <td>{v.display_name || ''}</td>
                   <td>{shortAgent(v.user_agent)}</td>
                 </tr>

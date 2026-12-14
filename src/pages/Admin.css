@@ -120,6 +120,8 @@
   border-radius: var(--radius-md);
 }
 
+.admin-scroll--narrow { max-width: 480px; }
+
 .admin-table {
   width: 100%;
   border-collapse: collapse;
