@@ -3,7 +3,11 @@
 Three reviewers (retention designer, social strategist, skeptical player)
 read the code independently. Audience is mostly the owner's friends, so
 every pick favors friend competition and protecting streaks over
-growth-at-scale tactics. Nothing below is built yet.
+growth-at-scale tactics.
+
+Status (2026-12-14): #1 built (hub weekly grace day), #5 and #6 built
+(STATS_SYNC_DESIGN.md). Also built: daily reminders and the home screen tip
+(NOTIFICATIONS_DESIGN.md).
 
 ## Ranked
 
