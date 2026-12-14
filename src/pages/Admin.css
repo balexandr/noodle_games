@@ -158,3 +158,44 @@
   font-size: 0.7rem;
   font-weight: 700;
 }
+
+/* Phones: each row becomes a small card of label / value lines. */
+@media (max-width: 640px) {
+  .admin-scroll:has(.admin-table--cards) {
+    border: none;
+    overflow: visible;
+  }
+  .admin-table--cards,
+  .admin-table--cards tbody,
+  .admin-table--cards tr,
+  .admin-table--cards td { display: block; width: 100%; }
+  .admin-table--cards thead { display: none; }
+  .admin-table--cards { white-space: normal; }
+  .admin-table--cards tr {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.6rem 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+  .admin-table--cards td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.3rem 0;
+    border-bottom: none;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .admin-table--cards td::before {
+    content: attr(data-label);
+    color: var(--color-text-muted);
+    font-weight: 600;
+    text-align: left;
+    flex-shrink: 0;
+    font-family: var(--font-body);
+  }
+  .admin-table--cards td:empty { display: none; }
+  .admin-table--cards .admin-sites { min-width: 0; }
+}

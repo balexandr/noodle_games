@@ -154,19 +154,19 @@ export default function Admin() {
       <section className="admin-section">
         <h2>Accounts ({data.users.length})</h2>
         <div className="admin-scroll">
-          <table className="admin-table">
+          <table className="admin-table admin-table--cards">
             <thead>
               <tr><th>Name</th><th>Email</th><th>Via</th><th>Joined</th><th>Last sign-in</th><th>Games</th></tr>
             </thead>
             <tbody>
               {data.users.map((u) => (
                 <tr key={u.id}>
-                  <td>{u.display_name || <span className="admin-muted">no name</span>}</td>
-                  <td>{u.email}</td>
-                  <td>{u.provider}</td>
-                  <td>{when(u.created_at)}</td>
-                  <td>{when(u.last_sign_in_at)}</td>
-                  <td className="admin-num">{u.games_played}</td>
+                  <td data-label="Name">{u.display_name || <span className="admin-muted">no name</span>}</td>
+                  <td data-label="Email">{u.email}</td>
+                  <td data-label="Via">{u.provider}</td>
+                  <td data-label="Joined">{when(u.created_at)}</td>
+                  <td data-label="Last sign-in">{when(u.last_sign_in_at)}</td>
+                  <td data-label="Games" className="admin-num">{u.games_played}</td>
                 </tr>
               ))}
             </tbody>
@@ -177,25 +177,27 @@ export default function Admin() {
       <section className="admin-section">
         <h2>Visitors ({data.visitors.length}, last 90 days)</h2>
         <div className="admin-scroll">
-          <table className="admin-table">
+          <table className="admin-table admin-table--cards">
             <thead>
               <tr><th>IP</th><th>Where</th><th>First seen</th><th>Last seen</th><th>Days</th><th>Sites</th><th>Came from</th><th>Account</th><th>Device</th></tr>
             </thead>
             <tbody>
               {data.visitors.map((v) => (
                 <tr key={v.ip}>
-                  <td className="admin-ip">
-                    {v.ip}
-                    {v.ip === data.me && <span className="admin-you">you</span>}
+                  <td data-label="IP" className="admin-ip">
+                    <span>
+                      {v.ip}
+                      {v.ip === data.me && <span className="admin-you">you</span>}
+                    </span>
                   </td>
-                  <td>{v.country || ''}</td>
-                  <td>{when(v.first_seen)}</td>
-                  <td>{when(v.last_seen)}</td>
-                  <td className="admin-num">{v.days}</td>
-                  <td className="admin-sites">{(v.sites || []).join(', ')}</td>
-                  <td>{v.referrer || <span className="admin-muted">direct</span>}</td>
-                  <td>{v.display_name || ''}</td>
-                  <td>{shortAgent(v.user_agent)}</td>
+                  <td data-label="Where">{v.country || ''}</td>
+                  <td data-label="First seen">{when(v.first_seen)}</td>
+                  <td data-label="Last seen">{when(v.last_seen)}</td>
+                  <td data-label="Days" className="admin-num">{v.days}</td>
+                  <td data-label="Sites" className="admin-sites">{(v.sites || []).join(', ')}</td>
+                  <td data-label="Came from">{v.referrer || <span className="admin-muted">direct</span>}</td>
+                  <td data-label="Account">{v.display_name || ''}</td>
+                  <td data-label="Device">{shortAgent(v.user_agent)}</td>
                 </tr>
               ))}
             </tbody>

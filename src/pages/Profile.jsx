@@ -194,8 +194,10 @@ export default function Profile() {
           );
         })()}
 
-        {isAdmin && <Link to="/admin" className="profile-back">Admin</Link>}
-        <Link to="/" className="profile-back">← Back to NoodleGames</Link>
+        <div className="profile-links">
+          <Link to="/" className="profile-back">← Back to NoodleGames</Link>
+          {isAdmin && <Link to="/admin" className="profile-back">Admin</Link>}
+        </div>
       </div>
     </div>
   );
