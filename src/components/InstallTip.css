@@ -1,0 +1,72 @@
+.install-tip-wrap {
+  padding: 0.5rem 0 0;
+}
+
+.install-tip {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding: 1rem 1.25rem;
+  border: 2px dashed var(--color-celebrate-border);
+  border-radius: var(--radius-md);
+  background: var(--color-celebrate-bg);
+  color: var(--color-text);
+}
+
+.install-tip__body {
+  flex: 1;
+  min-width: 14rem;
+}
+
+.install-tip__title {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.install-tip__text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.install-tip__text strong { color: var(--color-text); }
+
+.install-tip__glyph {
+  display: inline-block;
+  vertical-align: -3px;
+  color: var(--color-accent);
+}
+
+.install-tip__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.install-tip__btn,
+.install-tip__later {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.install-tip__btn {
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.install-tip__later {
+  border: 1.5px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.install-tip > svg { flex-shrink: 0; margin-top: 0.15rem; }

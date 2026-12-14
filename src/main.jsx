@@ -6,6 +6,7 @@ import './styles/global.css'
 import { isInstalled } from './utils/installed'
 import { seasonFor } from './components/Seasonal'
 import { logVisit } from './lib/visit'
+import { registerServiceWorker } from './lib/push'
 
 // CSS hook for installed-only styles (see HUB_APP.md).
 document.documentElement.classList.toggle('installed', isInstalled())
@@ -13,6 +14,7 @@ document.documentElement.classList.toggle('installed', isInstalled())
 document.documentElement.classList.toggle('season-snow', seasonFor() === 'snow')
 
 logVisit('hub')
+registerServiceWorker()
 
 const basename = import.meta.env.BASE_URL
 

@@ -8,7 +8,7 @@ const GAME_DOMAINS = games
   .map((g) => new URL(g.url).hostname);
 
 export default function Privacy() {
-  const updated = 'December 11, 2026';
+  const updated = 'December 14, 2026';
 
   return (
     <div className="privacy">
@@ -102,6 +102,15 @@ export default function Privacy() {
             site you opened, and your account if you're signed in. It's only
             used to count how many people play, is never shared, and is
             deleted after 90 days.
+          </li>
+          <li>
+            <strong>Daily reminder (only if you turn it on):</strong> your
+            browser gives us a push address for this device, which we store
+            with the reminder time you picked, your time zone, whether you've
+            played today, and your current streak, so we can skip days you've
+            already played. Notifications go through your device's push
+            service (Apple, Google, or Mozilla). Turning the reminder off, or
+            removing the app, deletes it.
           </li>
           <li>
             <strong>Sign-in cookie:</strong> while you're signed in, a cookie

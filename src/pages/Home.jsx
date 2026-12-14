@@ -17,6 +17,9 @@ import { getTodayKey } from '../utils/dateKey'
 import { isNewGame, pickOfTheDay } from '../utils/daily'
 import { buildShareAllText } from '../utils/shareAll'
 import { isInstalled } from '../utils/installed'
+import Reminder from '../components/Reminder'
+import InstallTip from '../components/InstallTip'
+import { pushSupported } from '../lib/push'
 import './Home.css'
 
 // Injected client-side (not baked into index.html) so it can never drift out
@@ -83,6 +86,7 @@ const activeGames = games.filter((g) => g.status === 'active')
 const activeGameIds = activeGames.map((g) => g.id)
 const newestGames = sortByNewest(games)
 const installed = isInstalled()
+const canPush = pushSupported()
 
 function todayLabel() {
   return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
@@ -111,6 +115,7 @@ function Home() {
   )
   const [sortBy, setSortBy] = useState('newest')
   const todayKey = getTodayKey()
+  const reminder = <Reminder playedDay={doneCount > 0 ? todayKey : null} streak={streak.count} />
   const todaysGame = pickOfTheDay(activeGames, todayKey, done)
   const allDone = activeGames.length > 0 && activeGames.every((g) => done.has(g.id))
   const notDone = activeGames.filter((g) => !done.has(g.id))
@@ -134,6 +139,7 @@ function Home() {
             <Countdown className="today__countdown" />
             {status(true)}
             {allDone && <AllDone total={activeGames.length} dateKey={todayKey} />}
+            {reminder}
           </div>
         </section>
       ) : (
@@ -159,6 +165,8 @@ function Home() {
               </div>
             </div>
           </section>
+
+          <InstallTip />
 
           {/* Daily Challenge */}
           <section className="daily">
@@ -186,6 +194,7 @@ function Home() {
             <p className="section-subtitle">Pick a game, any game.</p>
             {!installed && (doneCount > 0 || streak.count > 0) && status(doneCount > 0)}
             {!installed && allDone && <AllDone total={activeGames.length} dateKey={todayKey} />}
+            {!installed && canPush && (doneCount > 0 || streak.count > 0) && reminder}
             <div className="games__controls">
             <div className="sort-toggle" role="group" aria-label="Sort games">
               <button
