@@ -68,3 +68,12 @@ like the app's home, not a marketing site.
   include today's `game_history` rows, so deleting and re-adding the
   home-screen app (which wipes its cookies) doesn't reset them. Share All
   still needs the cookies, so it only lists games this app saw.
+
+## Streak milestones (2026-12-14)
+
+- At 7, 14, 30, 50, 100, 200 and 365 days of the cross-game streak, the hub
+  shows a one-time celebration card with a Share button ("I hit a 30-day
+  NoodleGames streak").
+- Shown for the highest milestone reached within the last 2 days that hasn't
+  been shown yet (`noodle-milestones-seen` in localStorage), so an existing
+  long streak doesn't suddenly pop an old milestone.

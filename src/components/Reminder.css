@@ -75,3 +75,11 @@
   color: var(--color-error);
   font-size: 0.85rem;
 }
+
+.reminder__sub {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 0.1rem;
+}

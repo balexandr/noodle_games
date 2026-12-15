@@ -18,6 +18,7 @@ import { isNewGame, pickOfTheDay } from '../utils/daily'
 import { buildShareAllText } from '../utils/shareAll'
 import { isInstalled } from '../utils/installed'
 import Reminder from '../components/Reminder'
+import Milestone from '../components/Milestone'
 import InstallTip from '../components/InstallTip'
 import { pushSupported } from '../lib/push'
 import './Home.css'
@@ -115,7 +116,14 @@ function Home() {
   )
   const [sortBy, setSortBy] = useState('newest')
   const todayKey = getTodayKey()
-  const reminder = <Reminder playedDay={doneCount > 0 ? todayKey : null} streak={streak.count} />
+  const reminder = (
+    <Reminder
+      playedDay={doneCount > 0 ? todayKey : null}
+      streak={streak.count}
+      safeDay={streak.playedToday ? todayKey : null}
+      left={Math.max(0, streak.goal - streak.todayDone)}
+    />
+  )
   const todaysGame = pickOfTheDay(activeGames, todayKey, done)
   const allDone = activeGames.length > 0 && activeGames.every((g) => done.has(g.id))
   const notDone = activeGames.filter((g) => !done.has(g.id))
@@ -139,6 +147,7 @@ function Home() {
             <Countdown className="today__countdown" />
             {status(true)}
             {allDone && <AllDone total={activeGames.length} dateKey={todayKey} />}
+            <Milestone count={streak.count} />
             {reminder}
           </div>
         </section>
@@ -194,6 +203,7 @@ function Home() {
             <p className="section-subtitle">Pick a game, any game.</p>
             {!installed && (doneCount > 0 || streak.count > 0) && status(doneCount > 0)}
             {!installed && allDone && <AllDone total={activeGames.length} dateKey={todayKey} />}
+            {!installed && <Milestone count={streak.count} />}
             {!installed && canPush && (doneCount > 0 || streak.count > 0) && reminder}
             <div className="games__controls">
             <div className="sort-toggle" role="group" aria-label="Sort games">

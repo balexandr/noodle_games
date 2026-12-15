@@ -12,7 +12,7 @@ function BellIcon() {
 }
 
 // Daily reminder card (NOTIFICATIONS_DESIGN.md). Hidden where push can't work.
-function Reminder({ playedDay, streak }) {
+function Reminder({ playedDay, streak, safeDay = null, left = null }) {
   const [supported] = useState(() => pushSupported())
   const [state, setState] = useState('loading') // loading | off | on | denied | picking
   const [hour, setHour] = useState(() => savedHour() ?? REMINDER_HOURS[0])
@@ -29,8 +29,8 @@ function Reminder({ playedDay, streak }) {
   }, [supported])
 
   useEffect(() => {
-    if (state === 'on') reportProgress(playedDay, streak)
-  }, [state, playedDay, streak])
+    if (state === 'on') reportProgress(playedDay, streak, safeDay, left)
+  }, [state, playedDay, streak, safeDay, left])
 
   if (!supported || state === 'loading') return null
 
@@ -64,7 +64,10 @@ function Reminder({ playedDay, streak }) {
     return (
       <div className="reminder">
         <BellIcon />
-        <span className="reminder__text">Daily reminder at {hourLabel(hour)}</span>
+        <span className="reminder__text">
+          Daily reminder at {hourLabel(hour)}
+          <span className="reminder__sub">Plus a heads-up at 9 PM if your streak is about to end.</span>
+        </span>
         <div className="reminder__actions">
           <button type="button" className="reminder__link" onClick={() => setState('picking')} disabled={busy}>Change</button>
           <button type="button" className="reminder__link" onClick={disable} disabled={busy}>Turn off</button>

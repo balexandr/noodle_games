@@ -199,3 +199,29 @@
   .admin-table--cards td:empty { display: none; }
   .admin-table--cards .admin-sites { min-width: 0; }
 }
+
+.admin-rates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 0.5rem;
+}
+
+.admin-rates > div {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+}
+
+.admin-rates dt {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.admin-rates dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}

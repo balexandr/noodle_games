@@ -227,3 +227,16 @@ $$;
 revoke all on function admin_overview() from public;
 grant execute on function admin_overview() to authenticated;
 ```
+
+## Return rates (2026-12-14)
+
+`admin_overview` also returns:
+- `retention.next_day`: of IPs first seen 1 to 30 days ago (not today), how
+  many visited again the next day.
+- `retention.week`: of IPs first seen 7 to 37 days ago, how many came back
+  within 7 days.
+- `retention.returning_today`: IPs today that were seen on an earlier day.
+- `reminders`: number of push subscriptions.
+
+Shown as "x of y (z%)" so tiny samples are obvious. IP churn (phones on
+cellular) makes these undercount returns.

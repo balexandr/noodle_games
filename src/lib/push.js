@@ -98,10 +98,14 @@ export async function turnOff() {
 
 // Tells the sender whether today's puzzles are already played and the
 // current streak, so it can skip or personalize the reminder.
-export async function reportProgress(playedDay, streak) {
+// safeDay: today once today's games count toward the streak; left: games
+// still needed today (for the 9 PM streak warning).
+export async function reportProgress(playedDay, streak, safeDay = null, left = null) {
   try {
     const sub = await currentSubscription()
     if (!sub || !supabase) return
-    await supabase.rpc('push_touch', { p_endpoint: sub.endpoint, p_played_day: playedDay, p_streak: streak })
+    await supabase.rpc('push_touch', {
+      p_endpoint: sub.endpoint, p_played_day: playedDay, p_streak: streak, p_safe_day: safeDay, p_left: left,
+    })
   } catch { /* best effort */ }
 }

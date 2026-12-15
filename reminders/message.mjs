@@ -6,3 +6,12 @@ export function reminderBody({ streak, played_day: playedDay, local_day: today }
   }
   return "Today's puzzles are ready. 12 quick games, a few minutes each."
 }
+
+// 9 PM nudge when the streak is alive but today doesn't count yet.
+export function warningBody({ streak, games_left: left }) {
+  const days = `${streak}-day streak`
+  if (Number.isInteger(left) && left > 0) {
+    return `Your ${days} ends tonight. Finish ${left} more game${left === 1 ? '' : 's'} to keep it.`
+  }
+  return `Your ${days} ends tonight. A few quick games keep it going.`
+}

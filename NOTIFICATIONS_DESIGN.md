@@ -87,3 +87,18 @@ Privacy page: new "Daily reminder" bullet.
   repo activity.
 - Reminders only know about plays the hub saw (opening the hub after
   playing), or the signed-in account's history via the streak.
+
+## 3. Streak warning (2026-12-14)
+
+- Same subscribers as the daily reminder; no separate opt-in. The reminder
+  card says "Plus a heads-up at 9 PM if your streak is about to end."
+- The hub also reports `safe_day` (today, once today's games count toward
+  the streak: `STREAK_GOAL` different games) and `left` (games still needed
+  today).
+- `push_warn_due(secret)`: local hour 21 to 23, streak > 0, `safe_day` is
+  yesterday (alive, not yet secured today), no warning sent today.
+- Text: "Your 12-day streak ends tonight. Finish 2 more games to keep it."
+  Separate notification tag so it doesn't replace the morning one.
+- Recorded with `push_mark_warn(secret, sent, gone)`.
+- Grace days aren't considered (a warning may go out on a day the grace day
+  would have saved the streak); it still nudges toward playing.

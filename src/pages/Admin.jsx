@@ -44,6 +44,12 @@ export function summarize(data) {
   }
 }
 
+// "3 of 8 (38%)", or a dash when nobody is in the group yet.
+export function rateText(group) {
+  if (!group || !group.cohort) return 'Not enough data yet'
+  return `${group.returned} of ${group.cohort} (${Math.round((group.returned / group.cohort) * 100)}%)`
+}
+
 function Tile({ label, value }) {
   return (
     <div className="admin-tile">
@@ -119,6 +125,19 @@ export default function Admin() {
         <Tile label="Visitors today" value={s.visitorsToday} />
         <Tile label="New visitors (7d)" value={s.newVisitors} />
       </div>
+
+      {data.retention && (
+        <section className="admin-section">
+          <h2>Coming back</h2>
+          <dl className="admin-rates">
+            <div><dt>Came back the next day</dt><dd>{rateText(data.retention.next_day)}</dd></div>
+            <div><dt>Came back within 7 days</dt><dd>{rateText(data.retention.week)}</dd></div>
+            <div><dt>Returning visitors today</dt><dd>{data.retention.returning_today}</dd></div>
+            <div><dt>Daily reminders on</dt><dd>{data.reminders ?? 0}</dd></div>
+          </dl>
+          <p className="admin-muted">By IP address. Phones switching networks look like new visitors, so real return rates are higher.</p>
+        </section>
+      )}
 
       <section className="admin-section">
         <h2>Last 30 days</h2>
