@@ -14,7 +14,7 @@ self.addEventListener('push', (event) => {
       body: data.body || "Today's puzzles are ready.",
       icon: '/icon-192.png',
       badge: '/icon-192.png',
-      tag: 'daily-reminder',
+      tag: data.tag || 'daily-reminder',
       data: { url: data.url || '/' },
     }),
   )
