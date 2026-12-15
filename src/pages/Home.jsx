@@ -15,7 +15,7 @@ import Seasonal from '../components/Seasonal'
 import YesterdayAnswers from '../components/YesterdayAnswers'
 import { getTodayKey } from '../utils/dateKey'
 import { isNewGame, pickOfTheDay } from '../utils/daily'
-import { buildShareAllText } from '../utils/shareAll'
+import { buildShareAllText, shareTiles } from '../utils/shareAll'
 import { isInstalled } from '../utils/installed'
 import Reminder from '../components/Reminder'
 import Milestone from '../components/Milestone'
@@ -105,12 +105,19 @@ function Home() {
     [cookieDone, streak.serverToday],
   )
   const doneCount = done.size
+  const makeShareCard = async () => {
+    const { drawShareCard } = await import('../utils/shareCard')
+    const blob = await drawShareCard({ tiles: shareTiles(activeGames), dateLabel: todayLabel(), streak: streak.count })
+    return blob ? new File([blob], `noodlegames-${getTodayKey()}.png`, { type: 'image/png' }) : null
+  }
   const status = (showProgress) => (
     <TodayStatus
       doneCount={doneCount}
       total={activeGames.length}
       streak={streak}
       getShareText={() => buildShareAllText(activeGameIds)}
+      getShareCard={makeShareCard}
+      cardKey={`${[...cookieDone].sort().join(',')}|${streak.count}`}
       showProgress={showProgress}
     />
   )
