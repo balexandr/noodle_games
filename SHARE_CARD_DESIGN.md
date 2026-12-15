@@ -20,4 +20,11 @@ Hub "Share all" sends one image instead of a wall of text.
   the button keeps the old text share available.
 - The drawing code is lazy-loaded (about 3 KB gzipped).
 
-Not yet: the games' own "Share all completed" buttons still share text.
+## In the games (2026-12-15)
+
+Each game's "Share all completed" button tries the picture first
+(`src/utils/useShareAllCard.js`, same file in every game, plus copies of
+`shareCard.js` and `shareCardIcons.js`; `shareAllTiles` in `shareAll.js`).
+If the device can't share files it falls back to the existing text share.
+The games don't know the hub streak, so their picture has no streak line,
+and there's no "as text" link in the game footers.
