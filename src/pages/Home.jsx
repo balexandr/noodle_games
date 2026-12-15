@@ -106,8 +106,11 @@ function Home() {
   )
   const doneCount = done.size
   const makeShareCard = async () => {
+    // Picture only for a full 12 of 12 day; anything less shares as text.
+    const tiles = shareTiles(activeGames)
+    if (!tiles.every((t) => t.text)) return null
     const { drawShareCard } = await import('../utils/shareCard')
-    const blob = await drawShareCard({ tiles: shareTiles(activeGames), dateLabel: todayLabel(), streak: streak.count })
+    const blob = await drawShareCard({ tiles, dateLabel: todayLabel(), streak: streak.count })
     return blob ? new File([blob], `noodlegames-${getTodayKey()}.png`, { type: 'image/png' }) : null
   }
   const status = (showProgress) => (

@@ -1,6 +1,8 @@
 # Share All as a picture (design, 2026-12-15)
 
-Hub "Share all" sends one image instead of a wall of text.
+Hub "Share all" sends one image instead of a wall of text, **only on a full
+12 of 12 day** (2026-12-15, owner is polling friends before widening it).
+Any other day shares text exactly as before.
 
 - 1080x1350 PNG drawn on a canvas (`src/utils/shareCard.js`), light theme
   always: logo, date, "N of 12 solved", 12 tiles in the same roster order as
