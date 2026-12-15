@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { shouldLog, todayNY, refHost } from './visit'
+import { shouldLog, todayNY, refHost, readVid } from './visit'
 
 describe('shouldLog', () => {
   it('logs on the live domains once a day', () => {
@@ -33,5 +33,17 @@ describe('refHost', () => {
     expect(refHost('', 'noodlegames.co')).toBe(null)
     expect(refHost('https://noodlegames.co/profile', 'noodlegames.co')).toBe(null)
     expect(refHost('not a url', 'noodlegames.co')).toBe(null)
+  })
+})
+
+describe('readVid', () => {
+  const id = '3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b'
+  it('reads a valid id from the cookie string', () => {
+    expect(readVid(`a=1; noodle-vid=${id}; b=2`)).toBe(id)
+    expect(readVid(`noodle-vid=${id}`)).toBe(id)
+  })
+  it('rejects missing or tampered values', () => {
+    expect(readVid('a=1')).toBe(null)
+    expect(readVid('noodle-vid=<script>')).toBe(null)
   })
 })

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuthUser } from '../hooks/useAuthUser'
 import { addDays } from '../utils/dateKey'
+import { readVid } from '../lib/visit'
 import './Admin.css'
 
 // Owner-only. Access is decided in the database (admin_emails + is_admin),
@@ -80,6 +81,7 @@ function DailyBars({ daily }) {
 }
 
 export default function Admin() {
+  const [myVid] = useState(() => { try { return readVid(document.cookie) } catch { return null } })
   const user = useAuthUser()
   const [data, setData] = useState(null)
   const [denied, setDenied] = useState(false)
@@ -135,7 +137,11 @@ export default function Admin() {
             <div><dt>Returning visitors today</dt><dd>{data.retention.returning_today}</dd></div>
             <div><dt>Daily reminders on</dt><dd>{data.reminders ?? 0}</dd></div>
           </dl>
-          <p className="admin-muted">By IP address. Phones switching networks look like new visitors, so real return rates are higher.</p>
+          <p className="admin-muted">
+            {data.counting === 'devices'
+              ? 'By device from Dec 15 on (by IP before that). Bots excluded.'
+              : 'By IP address. Phones switching networks look like new visitors, so real return rates are higher.'}
+          </p>
         </section>
       )}
 
@@ -195,6 +201,12 @@ export default function Admin() {
 
       <section className="admin-section">
         <h2>Visitors ({data.visitors.length}, last 90 days)</h2>
+        {data.counting === 'devices' && (
+          <p className="admin-muted admin-note">
+            Counted by device: one phone is one visitor even when its IP changes. Visits from before Dec 15 have no
+            device id and count by IP (marked IP only). {data.bots_30d ? `${data.bots_30d} bot IPs filtered out (30 days).` : ''}
+          </p>
+        )}
         <div className="admin-scroll">
           <table className="admin-table admin-table--cards">
             <thead>
@@ -202,11 +214,13 @@ export default function Admin() {
             </thead>
             <tbody>
               {data.visitors.map((v) => (
-                <tr key={v.ip}>
+                <tr key={v.who || v.ip}>
                   <td data-label="IP" className="admin-ip">
                     <span>
                       {v.ip}
-                      {v.ip === data.me && <span className="admin-you">you</span>}
+                      {v.ip_count > 1 && <span className="admin-muted"> +{v.ip_count - 1} more</span>}
+                      {(v.ip === data.me || (v.who && v.who === myVid)) && <span className="admin-you">you</span>}
+                      {data.counting === 'devices' && !v.is_device && <span className="admin-tag">IP only</span>}
                     </span>
                   </td>
                   <td data-label="Where">{v.country || ''}</td>

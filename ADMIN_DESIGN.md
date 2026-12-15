@@ -240,3 +240,21 @@ grant execute on function admin_overview() to authenticated;
 
 Shown as "x of y (z%)" so tiny samples are obvious. IP churn (phones on
 cellular) makes these undercount returns.
+
+## Real visitor counts (2026-12-15)
+
+IP counts overstated new visitors: iCloud Private Relay can give one iPhone a
+different IP per site and over time, cellular IPv6 rotates, and JS-running
+crawlers log visits.
+
+- **Device id:** `noodle-vid` cookie on `.noodlegames.co` (random UUID, 400
+  day max-age; Safari caps script-set cookies at 7 days without a visit).
+  Shared by the hub and all games, sent as `p_vid` to `log_visit` and stored
+  in `site_visits.visitor_id`.
+- **Who:** every count and the Visitors list use `coalesce(visitor_id, ip)`.
+  Rows from before this keep counting by IP.
+- **Bots:** `is_bot_ua(user_agent)` (bot, crawl, spider, headless, preview,
+  scripting clients...) excludes rows from every count, including old rows.
+  The page shows how many bot visits were filtered.
+- The installed iPhone app has its own cookie jar, so it counts as its own
+  device.

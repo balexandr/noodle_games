@@ -8,7 +8,7 @@ const GAME_DOMAINS = games
   .map((g) => new URL(g.url).hostname);
 
 export default function Privacy() {
-  const updated = 'December 14, 2026';
+  const updated = 'December 15, 2026';
 
   return (
     <div className="privacy">
@@ -99,9 +99,11 @@ export default function Privacy() {
           <li>
             <strong>Visit count:</strong> once a day, each site records your
             IP address, the country it comes from, your browser type, which
-            site you opened, and your account if you're signed in. It's only
-            used to count how many people play, is never shared, and is
-            deleted after 90 days.
+            site you opened, the site that linked you here, a random device id,
+            and your account if you're signed in. The device id lives in a
+            cookie (<code>noodle-vid</code>) shared by these sites so one phone
+            counts once; it isn't tied to anything else. It's only used to count
+            how many people play, is never shared, and is deleted after 90 days.
           </li>
           <li>
             <strong>Daily reminder (only if you turn it on):</strong> your
