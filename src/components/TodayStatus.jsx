@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { shareText } from '../utils/shareText'
-import { withLink } from '../utils/shareLink'
 import './TodayStatus.css'
 
 function FlameIcon() {
@@ -26,51 +25,15 @@ export function streakLine({ count, playedToday, todayDone, goal, graceUsedThisW
 }
 
 // Today's progress, the cross-game streak, and Share all (HUB_APP.md phase 2).
-// Share all sends a picture when the device can share files (SHARE_CARD_DESIGN.md).
-// The image is drawn ahead of time: iOS only opens the share sheet straight
-// from a tap, so there's no time to draw it after the click.
-function TodayStatus({ doneCount, total, streak, getShareText, getShareCard, cardKey = '', showProgress = true }) {
+function TodayStatus({ doneCount, total, streak, getShareText, showProgress = true }) {
   const [copied, setCopied] = useState(false)
-  const cardRef = useRef(null)
-  const [cardReady, setCardReady] = useState(false)
-
-  useEffect(() => {
-    cardRef.current = null
-    setCardReady(false)
-    if (!getShareCard || doneCount === 0 || !navigator.canShare) return undefined
-    let live = true
-    getShareCard().then((file) => {
-      if (live && file && navigator.canShare({ files: [file] })) { cardRef.current = file; setCardReady(true) }
-    }, () => {})
-    return () => { live = false }
-    // cardKey changes whenever the finished games or the streak change.
-  }, [cardKey, doneCount])
-
-  const copiedFlash = () => {
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2500)
-  }
-
-  const shareAsText = async () => {
-    const text = getShareText()
-    if (!text) return
-    if ((await shareText(text)) === 'shared') return
-    copiedFlash()
-  }
 
   const share = async () => {
     const text = getShareText()
     if (!text) return
-    const file = cardRef.current
-    if (file) {
-      try {
-        await navigator.share({ files: [file], text: withLink(text.split('\n')[0]) })
-        return
-      } catch (err) {
-        if (err && err.name === 'AbortError') return
-      }
-    }
-    await shareAsText()
+    if ((await shareText(text)) === 'shared') return
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2500)
   }
 
   return (
@@ -85,14 +48,9 @@ function TodayStatus({ doneCount, total, streak, getShareText, getShareCard, car
         )}
       </div>
       {doneCount > 0 && (
-        <div className="today-status__share-wrap">
-          <button type="button" className="today-status__share" onClick={share}>
-            {copied ? 'Copied' : 'Share all'}
-          </button>
-          {cardReady && (
-            <button type="button" className="today-status__as-text" onClick={shareAsText}>as text</button>
-          )}
-        </div>
+        <button type="button" className="today-status__share" onClick={share}>
+          {copied ? 'Copied' : 'Share all'}
+        </button>
       )}
     </div>
   )

@@ -13,17 +13,3 @@ export function buildShareAllText(gameIds, cookieString = document.cookie, dateK
   if (texts.length === 0) return ''
   return [`Noodle Games: ${texts.length}/${gameIds.length} solved today 🍜`, ...texts].join('\n\n')
 }
-
-// Every game in roster order with today's share text, or null if not played.
-// Feeds the share image (utils/shareCard.js).
-export function shareTiles(gameList, cookieString = document.cookie, dateKey = getTodayKey()) {
-  const ids = gameList.map((g) => g.id)
-  const entries = readShareEntries(ids, cookieString)
-  const order = [...ROSTER.filter((id) => ids.includes(id)), ...ids.filter((id) => !ROSTER.includes(id))]
-  const byId = Object.fromEntries(gameList.map((g) => [g.id, g]))
-  return order.map((id) => ({
-    id,
-    title: byId[id].title,
-    text: entries[id] && entries[id].date === dateKey ? entries[id].text : null,
-  }))
-}
