@@ -11,7 +11,7 @@ import { useStreak } from '../hooks/useStreak'
 import TodayStatus from '../components/TodayStatus'
 import Countdown from '../components/Countdown'
 import AllDone from '../components/AllDone'
-import Seasonal from '../components/Seasonal'
+import Seasonal, { HolidayGreeting } from '../components/Seasonal'
 import YesterdayAnswers from '../components/YesterdayAnswers'
 import { getTodayKey } from '../utils/dateKey'
 import { isNewGame, pickOfTheDay } from '../utils/daily'
@@ -151,8 +151,10 @@ function Home() {
     <>
       {installed ? (
         <section className="today">
-          <div className="container">
+          <Seasonal />
+          <div className="container today__inner">
             <p className="today__date">{todayLabel()}</p>
+            <HolidayGreeting className="today__greeting" />
             <h1 className="today__title">Today&apos;s puzzles</h1>
             <Countdown className="today__countdown" />
             {status(true)}
@@ -180,6 +182,7 @@ function Home() {
                     See today&apos;s games
                   </a>
                   <Countdown />
+                  <HolidayGreeting />
                 </div>
               </div>
             </div>

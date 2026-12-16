@@ -6,7 +6,7 @@
   z-index: 1;
 }
 
-.seasonal-snow span {
+.seasonal-snow .seasonal-flake {
   position: absolute;
   top: -12px;
   border-radius: 50%;
@@ -18,7 +18,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  .seasonal-snow span { background: #f1f5f9; opacity: 0.55; }
+  .seasonal-snow .seasonal-flake { background: #f1f5f9; opacity: 0.55; }
 }
 
 @keyframes snowFall {
@@ -62,4 +62,54 @@
   filter: drop-shadow(0 1px 1.5px var(--snow-shadow));
   pointer-events: none;
   z-index: 1;
+}
+
+/* Holiday particles (HOLIDAYS_DESIGN.md). */
+.seasonal-particle {
+  position: absolute;
+  top: -40px;
+  line-height: 0;
+  opacity: 0.85;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.seasonal-particle--fall { animation-name: holidayFall; }
+.seasonal-particle--drift { animation-name: holidayDrift; animation-timing-function: ease-in-out; }
+.seasonal-particle--rise { top: auto; bottom: -40px; animation-name: holidayRise; }
+.seasonal-particle--twinkle { animation-name: holidayTwinkle; animation-timing-function: ease-in-out; opacity: 0; }
+
+@keyframes holidayFall {
+  to { transform: translate(var(--drift), 640px) rotate(var(--spin)); }
+}
+
+@keyframes holidayDrift {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(calc(var(--drift) * 2), 320px) rotate(var(--spin)); }
+  100% { transform: translate(var(--drift), 640px) rotate(0deg); }
+}
+
+@keyframes holidayRise {
+  to { transform: translate(var(--drift), -640px) rotate(var(--spin)); }
+}
+
+@keyframes holidayTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  40% { opacity: 0.95; transform: scale(1.15) rotate(var(--spin)); }
+  70% { opacity: 0.6; transform: scale(0.9) rotate(var(--spin)); }
+}
+
+.holiday-greeting {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-full);
+  background: var(--color-celebrate-bg);
+  border: 1px solid var(--color-celebrate-border);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
 }
