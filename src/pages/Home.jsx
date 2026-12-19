@@ -129,7 +129,7 @@ function Home() {
   const notDone = activeGames.filter((g) => !done.has(g.id))
   const surprise = () => {
     const g = notDone[Math.floor(Math.random() * notDone.length)]
-    if (g) window.open(g.url, '_blank', 'noopener,noreferrer')
+    if (g) window.open(g.url, '_blank', 'noopener')
   }
 
   const sortedGames = useMemo(
@@ -189,7 +189,7 @@ function Home() {
                   <h2 className="daily__title">{todaysGame.title}</h2>
                   <p className="daily__desc">{todaysGame.description}</p>
                 </div>
-                <a href={todaysGame.url} target="_blank" rel="noopener noreferrer" className="btn btn--play">
+                <a href={todaysGame.url} target="_blank" rel="noopener" className="btn btn--play">
                   <span className="btn__play-icon">▶</span> Play Now
                 </a>
               </div>

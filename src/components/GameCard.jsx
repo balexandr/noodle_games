@@ -58,7 +58,7 @@ function GameCard({ game, rating, onRate, leader, done = false, isNew = false })
   return (
     <div className={`game-card ${isActive ? 'game-card--active' : 'game-card--soon'} ${done ? 'game-card--done' : ''}`}>
       {isActive ? (
-        <a href={game.url} target="_blank" rel="noopener noreferrer" className="game-card__link">
+        <a href={game.url} target="_blank" rel="noopener" className="game-card__link">
           {body}
         </a>
       ) : (
