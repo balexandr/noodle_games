@@ -89,8 +89,8 @@ describe('recordSeenDays', () => {
 
 describe('mergeDayGames', () => {
   it('unions games per day without double counting', () => {
-    expect(mergeDayGames({ '2026-12-12': ['realm'] }, { '2026-12-12': ['realm', 'taper'], '2026-12-11': ['sway'] }))
-      .toEqual({ '2026-12-12': ['realm', 'taper'], '2026-12-11': ['sway'] })
+    expect(mergeDayGames({ '2026-12-12': ['realm'] }, { '2026-12-12': ['realm', 'taper'], '2026-12-11': ['roam'] }))
+      .toEqual({ '2026-12-12': ['realm', 'taper'], '2026-12-11': ['roam'] })
   })
 })
 

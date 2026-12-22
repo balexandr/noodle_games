@@ -26,7 +26,6 @@ const PARSERS = {
   pathways: byTime,
   quill: byTime,
   realm: byTime,
-  sway: byTime,
   // "Attempt 2/3 · 01:02": fewest attempts, then time.
   sequence: (t) => { const a = number(/Attempt (\d+)\//, t); return a == null ? null : [0, a, seconds(t) ?? Infinity] },
   // Perfect run "9 guesses · 03:10" (fewest guesses, then time) always beats
@@ -53,6 +52,9 @@ const PARSERS = {
     const m = number(/(\d+) miss(?:es)?\b/, t)
     return m == null ? null : [0, m, seconds(t) ?? Infinity]
   },
+  // "3 guesses · 00:41" or "3 guesses + hint · 00:41": fewest guesses (the
+  // hint counts as one more), then time. "Out of guesses" is a loss.
+  roam: (t) => { const g = number(/(\d+) guess(?:es)?\b/, t); return g == null ? null : [0, g + (/\+ hint/.test(t) ? 1 : 0), seconds(t) ?? Infinity] },
   // "14 pairs · 02:30": most pairs, then time.
   tandem: (t) => { const p = number(/(\d+) pairs?/, t); return p == null ? null : [0, -p, seconds(t) ?? Infinity] },
 }

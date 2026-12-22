@@ -11,7 +11,7 @@ describe('readCompletedToday', () => {
       cookie('realm', { date: today, text: 'Realm #107' }),
       cookie('knot', { date: '2026-12-04', text: 'Knot #144' }),
     ].join('; ')
-    expect([...readCompletedToday(['realm', 'knot', 'sway'], jar, today)]).toEqual(['realm'])
+    expect([...readCompletedToday(['realm', 'knot', 'roam'], jar, today)]).toEqual(['realm'])
   })
 
   it('maps hub ids to the cookie ids games actually use', () => {
@@ -20,8 +20,8 @@ describe('readCompletedToday', () => {
   })
 
   it('treats empty text or a malformed cookie as not done', () => {
-    const jar = [cookie('realm', { date: today, text: '' }), 'noodle-share-sway=%7Bbroken'].join('; ')
-    expect(readCompletedToday(['realm', 'sway'], jar, today).size).toBe(0)
+    const jar = [cookie('realm', { date: today, text: '' }), 'noodle-share-roam=%7Bbroken'].join('; ')
+    expect(readCompletedToday(['realm', 'roam'], jar, today).size).toBe(0)
   })
 })
 

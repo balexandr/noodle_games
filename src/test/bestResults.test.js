@@ -27,6 +27,15 @@ describe('bestResults', () => {
     expect(best([row('hunch', '2026-12-01', 'Clue 3 · 00:20'), row('hunch', '2026-12-02', 'Clue 1 · 01:00'), row('hunch', '2026-12-03', 'Clue 1 · 00:50')], 'hunch')).toBe('Clue 1 · 00:50')
   })
 
+  it('Roam: fewest guesses, the hint counts as one more, then time', () => {
+    expect(best([
+      row('roam', '2026-12-01', '2 guesses + hint · 00:20'),
+      row('roam', '2026-12-02', '3 guesses · 00:30'),
+      row('roam', '2026-12-03', '2 guesses · 01:10'),
+    ], 'roam')).toBe('2 guesses · 01:10')
+    expect(best([row('roam', '2026-12-01', '1 guess · 00:09'), row('roam', '2026-12-02', '2 guesses · 00:05')], 'roam')).toBe('1 guess · 00:09')
+  })
+
   it('Splice: clean beats misses, then fastest', () => {
     expect(best([row('splice', '2026-12-07', '1 miss · 00:30'), row('splice', '2026-12-08', 'Clean · 02:00'), row('splice', '2026-12-09', 'Clean · 01:10')], 'splice')).toBe('Clean · 01:10')
     expect(best([row('splice', '2026-12-07', '3 misses · 00:30'), row('splice', '2026-12-08', '1 miss · 05:00')], 'splice')).toBe('1 miss · 05:00')
@@ -47,9 +56,9 @@ describe('bestResults', () => {
       row('sequence', '2026-12-01', 'Out of guesses', 'lost'),
       row('realm', '2026-12-03', '01:00'),
       row('realm', '2026-12-01', '01:00'),
-    ], ['sequence', 'realm', 'sway'])
+    ], ['sequence', 'realm', 'roam'])
     expect(r.sequence).toEqual({ best: null, played: 1 })
     expect(r.realm.best.date).toBe('2026-12-01')
-    expect(r.sway).toEqual({ best: null, played: 0 })
+    expect(r.roam).toEqual({ best: null, played: 0 })
   })
 })

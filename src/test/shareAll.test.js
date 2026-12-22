@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { buildShareAllText } from '../utils/shareAll'
 
 const cookie = (id, value) => `noodle-share-${id}=${encodeURIComponent(JSON.stringify(value))}`
-const ids = ['sequence', 'chain-link', 'hunch', 'knot', 'pathways', 'quill', 'realm', 'tandem', 'tumble', 'sway', 'taper', 'splice']
+const ids = ['sequence', 'chain-link', 'hunch', 'knot', 'pathways', 'quill', 'realm', 'tandem', 'tumble', 'roam', 'taper', 'splice']
 
 describe('buildShareAllText', () => {
   const today = '2026-12-07'
